@@ -42,8 +42,11 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false;
     }
+    // V1.18：旧 trials 链接已停用。不再允许任何人 get，避免旧文档若含 createdBy 等字段被猜到 token 后读出。
+    // 发布时请同时在 Firebase Console 确认 shares 集合的 deleteAt 已打开 TTL 策略。
     match /trials/{token} {
-      allow get: if true;
+      allow get, list: if isAdmin();
+      allow write: if false;
     }
     match /shares/{token} {
       allow get: if resource.data.expiresAt > request.time.toMillis() || isAdmin();

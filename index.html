@@ -68,9 +68,7 @@ input[type=text]{font:inherit;padding:6px 12px;border:4px solid #1E1E1E;border-r
  #s-crop #cropBox{width:calc(100vh - 86px);width:calc(100dvh - 86px)}
  #s-crop .cropCtl{justify-content:center;height:100%}
  #s-crop .wide{width:100%}
- #s-play{flex-direction:row;padding:6px;align-items:stretch}
- #s-play .top{flex-direction:column;width:auto;height:100%;margin:0 6px 0 0;justify-content:space-between}
- #s-play .top h2{flex:none;font-size:.8em;white-space:normal;text-align:center;max-width:70px}
+ /* V1.18：拼图横屏布局改由 body.orient-land 控制，见文末 */
  #celebrate{padding-bottom:4px}#endPanel{padding:6px 10px;width:min(96vw,760px)}#endGrid{grid-template-columns:1fr 1fr 1fr 1fr}#endGrid .btn.full{grid-column:1/5}#endGrid .btn{min-height:54px;font-size:.85em}#celebrate h1{font-size:1em}
 }
 #celebrate{position:fixed;inset:0;display:none;z-index:2000;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;pointer-events:none}
@@ -96,8 +94,8 @@ input[type=text]{font:inherit;padding:6px 12px;border:4px solid #1E1E1E;border-r
 #voice.hide{opacity:0}
 body.ending #boardWrap{align-items:flex-start}
 #endGrid .btn{min-height:58px}
-@media (orientation:landscape){#celebrate{align-items:flex-end;justify-content:center;padding:0 10px}#endPanel{width:min(44vw,460px)}body.ending #boardWrap{justify-content:flex-start;align-items:center}}
-@media (orientation:landscape) and (max-height:600px){#endPanel{padding:6px 8px}#endGrid .btn{min-height:52px;font-size:.8em}#celebrate h1{font-size:.95em}#timeLine{font-size:.85em}#bestLine{font-size:.75em}}
+body.orient-land #celebrate{align-items:flex-end;justify-content:center;padding:0 10px}body.orient-land #endPanel{width:min(44vw,460px)}body.orient-land.ending #boardWrap{justify-content:flex-start;align-items:center}
+body.orient-land #endPanel{padding:6px 8px}body.orient-land #endGrid .btn{min-height:52px;font-size:.8em}body.orient-land #celebrate h1{font-size:.95em}body.orient-land #timeLine{font-size:.85em}body.orient-land #bestLine{font-size:.75em}
 /* ===== V1.4 首次教程 ===== */
 #tut{position:fixed;inset:0;z-index:4500;background:rgba(30,30,30,.6);display:none;align-items:center;justify-content:center;padding:12px}
 #tut.on{display:flex}
@@ -171,11 +169,11 @@ body.ending #boardWrap{align-items:flex-start}
 /* ===== V1.6 合并照片 + 快捷难度 + 计时 ===== */
 #playBack{padding:4px 12px;font-size:.85em;white-space:nowrap}
 #progress{font-size:.8em;font-variant-numeric:tabular-nums;overflow:visible;text-overflow:clip;white-space:nowrap;min-width:0}
-@media (orientation:portrait){#s-play .top{gap:6px}#s-play .top .btn.small{min-width:48px;min-height:48px;padding:2px 8px}#thumb{width:50px;height:50px}}
+body.orient-port #s-play .top{gap:6px}body.orient-port #s-play .top .btn.small{min-width:48px;min-height:48px;padding:2px 8px}body.orient-port #thumb{width:50px;height:50px}
 #qDiff{display:flex;gap:6px;width:100%;max-width:640px;margin:0 auto 6px}
 #qDiff .btn{flex:1;margin:0;min-height:50px;padding:0;font-size:.9em;border-width:3px;border-radius:14px;min-width:0}
 #qDiff .btn small{font-size:.6em;font-weight:400;margin-left:2px}
-@media (orientation:landscape) and (max-height:600px){#s-play #qDiff{order:3;flex-direction:column;width:64px;margin:0 0 0 6px}#qDiff .btn{min-height:44px;flex-direction:column}#qDiff .btn small{display:none}#playBack{font-size:.7em;padding:4px 6px}}
+/* V1.18：去掉横屏把难度菜单挤成 64px 竖条的旧规则 */
 .card .lv{font-size:.68em;font-weight:700;text-align:center}
 .bd{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.bd span{background:#2B8A3E;color:#fff;border-radius:10px;padding:1px 7px;font-size:.62em;font-weight:700}
 .bd span.no{background:#E9ECEF;color:#868E96}
@@ -189,7 +187,7 @@ body.ending #boardWrap{align-items:flex-start}
 #s-play .top .btn.small{min-width:44px;min-height:44px;padding:2px 6px;border-width:3px;border-radius:12px;font-size:.8em}
 #s-play #thumb{width:44px;height:44px;border-width:3px;border-radius:10px}
 #s-play #progress{font-size:.72em;white-space:nowrap;overflow:visible;flex:1 1 auto;text-align:center;letter-spacing:-.02em}
-@media (orientation:portrait) and (max-width:430px){#s-play .top{gap:3px}#s-play .top .btn.small{min-width:44px;padding:2px 4px}}
+body.orient-port #s-play .top{gap:3px}body.orient-port #s-play .top .btn.small{min-width:44px;padding:2px 4px}
 #playBack{font-size:.75em!important;padding:2px 8px!important}
 #qBtn{font-variant-numeric:tabular-nums;white-space:nowrap}
 #boardWrap{padding:0}
@@ -201,13 +199,7 @@ body.ending #boardWrap{align-items:flex-start}
 #qDiff .btn{display:flex!important;flex-direction:row!important;align-items:center;width:auto!important;min-height:48px!important;height:auto!important}
 #qDiff .btn small{display:inline!important;margin:0}
 #qShade{position:fixed;inset:0;z-index:2999;display:none}#qShade.on{display:block}
-@media (orientation:landscape){
- #s-play{flex-direction:row;align-items:stretch;padding:4px}
- #s-play .top{flex-direction:column;width:68px;height:100%;margin:0 4px 0 0;justify-content:space-between;align-items:center}
- #s-play .top h2,#s-play #progress{flex:none;font-size:.62em;white-space:normal;text-align:center;max-width:68px;line-height:1.2}
- #s-play .top .btn.small{min-width:60px}
- #playBack{font-size:.62em!important;padding:2px 4px!important}
-}
+/* V1.18 横屏拼图布局见文末 body.orient-land */
 #cropBox{width:auto;aspect-ratio:auto}
 #cropBox canvas{width:100%;height:100%}
 #frameBtn{white-space:nowrap}
@@ -241,6 +233,33 @@ body.ending #boardWrap{align-items:flex-start}
 #endGrid .btn.full{grid-column:1/3}
 #endLinks{display:flex;gap:18px;justify-content:center;margin-top:6px}
 #endLinks .lnk{font-size:.85em;min-height:44px}
+
+/* ===== V1.18 分享只玩一张 + 横竖屏布局 + 竖排文字 ===== */
+#s-share-end{justify-content:center;gap:16px;text-align:center;padding:24px 20px}
+#s-share-end .big{font-size:3.4em}
+#s-share-end h1{font-size:1.4em;margin:0}
+#s-share-end .shareGetApp{max-width:28em;color:#6B4F3A;font-size:.85em;line-height:1.45;margin-top:8px}
+#shareTag{display:none;font-size:.72em;font-weight:800;color:#E8590C;background:#FFE8D4;border:2px solid #E8590C;border-radius:12px;padding:2px 8px;white-space:nowrap}
+body.share-mode #shareTag{display:inline-block}
+body.share-mode #saveImg,body.share-mode #newPhoto,body.share-mode #fbOpen,body.share-mode #setBtn,body.share-mode #acctSlot,body.share-mode #setAcct{display:none!important}
+body.share-mode #s-entry,body.share-mode #s-home,body.share-mode #s-list,body.share-mode #s-settings,body.share-mode #s-source,body.share-mode #s-crop,body.share-mode #s-pieces,body.share-mode #s-bye{pointer-events:none}
+.dirBtn{min-height:48px;min-width:56px;padding:4px 10px;font-size:.8em}
+.orientBtn{min-height:48px;padding:4px 12px;font-size:.8em}
+/* 横屏：棋盘在左，控制在右侧，文字可读、计时不折行 */
+body.orient-land #s-play{flex-direction:row;align-items:stretch;padding:8px;gap:8px}
+body.orient-land #boardWrap{order:1;flex:1;min-width:0;min-height:0}
+body.orient-land #s-play .top{order:2;flex-direction:column;flex:none;width:min(240px,34vw);min-width:168px;max-width:280px;height:auto;margin:0;padding:6px 8px;justify-content:flex-start;align-items:stretch;gap:10px;background:rgba(255,248,236,.95);border:3px solid #1E1E1E;border-radius:16px;box-sizing:border-box}
+body.orient-land #s-play .top h2,body.orient-land #s-play #progress{flex:none;font-size:1em!important;font-weight:800;white-space:nowrap!important;text-align:center;max-width:none;line-height:1.3;letter-spacing:0;overflow:visible;width:100%}
+body.orient-land #s-play .top .btn.small{min-width:0;width:100%;min-height:48px;font-size:.9em!important;padding:6px 10px!important}
+body.orient-land #playBack{font-size:.9em!important;padding:6px 10px!important;white-space:nowrap}
+body.orient-land #thumb{width:72px;height:72px;align-self:center}
+body.orient-land #shareTag{align-self:center}
+body.orient-land #s-home{padding:6px 16px 10px;justify-content:center}
+body.orient-land #s-home #newBtn{min-height:52px;margin:4px 0}
+body.orient-land #s-home .tip{margin:4px 0 0}
+body.orient-land #homeDiff .diff{min-height:52px}
+body.orient-land #listBtn,body.orient-land #s-home #howBtn{min-height:52px}
+body.orient-land #s-share-end{padding:12px 16px}
 </style></head><body>
 <div id="voice"></div>
 
@@ -262,6 +281,7 @@ body.ending #boardWrap{align-items:flex-start}
   <div class="setList">
     <div class="setItem"><span class="lb" data-t="setLang"></span><div class="langChips"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
     <div class="setItem"><span class="lb" data-t="setSound"></span><div class="row" style="gap:8px"><button class="btn small" id="musicBtn">🎵</button><button class="btn small" id="voiceBtn">🔊</button></div></div>
+    <div class="setItem" id="orientRow"><span class="lb" data-t="setOrient"></span><div class="row" style="gap:8px"><button class="btn small orientBtn" data-orient="portrait" data-t="orientPort"></button><button class="btn small orientBtn" data-orient="landscape" data-t="orientLand"></button><button class="btn small orientBtn" data-orient="auto" data-t="orientAuto"></button></div></div>
     <div class="setItem" style="flex-direction:column;align-items:stretch"><button class="btn small tog" id="togThumb"></button><button class="btn small tog" id="togHint"></button></div>
     <div class="setItem" id="setAcct"><span class="lb" data-t="setAcct"></span><div id="acctSlot" style="width:100%"><span class="who" id="acctLocal"></span></div></div>
     <div class="setItem"><button class="btn small" id="clearBtn" data-t="clearData"></button><button class="btn small" id="exitBtn" data-t="exit"></button></div>
@@ -290,6 +310,13 @@ body.ending #boardWrap{align-items:flex-start}
   <button class="btn primary wide" id="byeBack" data-t="byeBack"></button>
 </section>
 
+<section class="screen" id="s-share-end">
+  <div class="big">🎁</div>
+  <h1 data-t="shareEndTitle"></h1>
+  <p class="tip" data-t="shareEndTip"></p>
+  <p class="tip shareGetApp" data-t="shareGetApp"></p>
+</section>
+
 <section class="screen" id="s-source">
   <div class="top"><button class="btn small" data-back="s-home">◀</button><h2 data-t="pickPhoto"></h2><span style="width:56px"></span></div>
   <p class="tip" data-t="pickTip"></p>
@@ -309,7 +336,9 @@ body.ending #boardWrap{align-items:flex-start}
   <div class="warn" id="qualWarn" style="margin:4px;padding:4px 12px;font-size:.8em"></div>
   <div class="row"><button class="btn small" id="zoomOut" aria-label="zoom out">➖</button><button class="btn small" id="zoomIn" aria-label="zoom in">➕</button><button class="btn small" id="frameBtn"></button>
     <span style="width:10px"></span><span aria-hidden="true">🔤</span>
-    <button class="btn small sz" data-s="S" data-t="sS"></button><button class="btn small sz sel" data-s="M" data-t="sM"></button><button class="btn small sz" data-s="L" data-t="sL"></button></div>
+    <button class="btn small sz" data-s="S" data-t="sS"></button><button class="btn small sz sel" data-s="M" data-t="sM"></button><button class="btn small sz" data-s="L" data-t="sL"></button>
+    <span style="width:10px"></span>
+    <button class="btn small dirBtn sel" data-dir="h" data-t="dirH"></button><button class="btn small dirBtn" data-dir="v" data-t="dirV"></button></div>
   <div id="labList"></div><div class="row"><button class="btn small" id="labAdd"></button><span id="labMax" style="font-size:.8em"></span></div>
   <button class="btn primary wide" id="toPieces"><span class="ic">✔</span><span data-t="useThis"></span></button>
   </div>
@@ -323,7 +352,7 @@ body.ending #boardWrap{align-items:flex-start}
 </section>
 
 <section class="screen" id="s-play">
-  <div class="top"><button class="btn small" id="playBack" data-t="back"></button><h2 id="progress"></h2><button class="btn small" id="qBtn"></button><button class="btn small" id="hintBtn">💡</button><div id="thumb" role="img" aria-label="original"></div></div>
+  <div class="top"><button class="btn small" id="playBack" data-t="back"></button><span id="shareTag" data-t="shareFriend"></span><h2 id="progress"></h2><button class="btn small" id="qBtn"></button><button class="btn small" id="hintBtn">💡</button><div id="thumb" role="img" aria-label="original"></div></div>
   <div id="qShade"></div><div id="qDiff"></div>
   <div id="boardWrap"><div id="board"></div></div>
 </section>
@@ -356,6 +385,27 @@ body.ending #boardWrap{align-items:flex-start}
 <script type="module" src="firebase/cloud.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+// ===== V1.18 分享只玩一张：朋友打开 ?share= 后只玩这一张，不进账号、不进拼图库 =====
+let SHARE_MODE=false,SHARE_DB=null;
+function isShareMode(){return !!(SHARE_MODE||(typeof sessionStorage!=='undefined'&&sessionStorage.getItem('pz_share_mode')==='1'))}
+window.pzIsShareMode=isShareMode;
+function enterShareMode(){SHARE_MODE=true;try{sessionStorage.setItem('pz_share_mode','1');sessionStorage.setItem('pz_entered','1')}catch(e){}document.body.classList.add('share-mode');const en=$('s-entry');if(en)en.classList.remove('on')}
+window.pzEnterShareMode=enterShareMode;
+function goShareEnd(){try{document.body.classList.remove('ending');const c=$('celebrate');if(c)c.classList.remove('on');document.querySelectorAll('.petal').forEach(e=>e.remove())}catch(e){}go('s-share-end')}
+window.pzGoShareEnd=goShareEnd;
+(function bootShare(){try{const q=new URLSearchParams(location.search);if(q.get('share')||sessionStorage.getItem('pz_share_mode')==='1'){enterShareMode();const end=$('s-share-end');if(end){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));end.classList.add('on')}}}catch(e){}})();
+// ===== V1.18 屏幕方向：竖屏 / 横屏 / 自动（手机默认竖屏）=====
+function isPhoneScreen(){try{const s=Math.min(screen.width||innerWidth,screen.height||innerHeight);return s<=600}catch(e){return innerWidth<=600}}
+function orientPref(){const v=localStorage.getItem('pz_orient');return v==='landscape'||v==='auto'||v==='portrait'?v:(isPhoneScreen()?'portrait':'auto')}
+function layoutIsLand(){return document.body.classList.contains('orient-land')}
+async function applyOrient(){const pref=orientPref();const phys=innerWidth>innerHeight;const land=pref==='landscape'?true:pref==='portrait'?false:phys;
+ document.body.classList.toggle('orient-land',land);document.body.classList.toggle('orient-port',!land);
+ document.querySelectorAll('.orientBtn').forEach(b=>b.classList.toggle('sel',b.dataset.orient===pref));
+ try{const o=screen.orientation||screen.mozOrientation||null;if(o&&o.lock){if(pref==='auto'){if(o.unlock)o.unlock()}else{await o.lock(pref==='landscape'?'landscape':'portrait')}}}catch(e){}
+ if(typeof layout==='function'&&$('s-play')&&$('s-play').classList.contains('on'))requestAnimationFrame(layout);
+ if(typeof fitCrop==='function'&&$('s-crop')&&$('s-crop').classList.contains('on'))fitCrop()}
+window.pzApplyOrient=applyOrient;
+window.pzOrientPref=orientPref;
 // ================= 文本（中文 / English）=================
 const TXT={zh:{lvNames:['最易','简单','普通','较难','最难'],fPortrait:'↕ 竖图',fLand:'↔ 横图',oldTag:'旧',oldBest:(n,m,s)=>`旧版最好：${n}块 ${m}:${String(s).padStart(2,'0')}`,back:'← 返回',qQ:n=>`要换成 ${n} 块吗？`,qLose:'现在这局的进度会清掉',qYes:'换难度',qNo:'继续这局',lastLv:(n,c)=>`上次：${gridTxt(n)} · ${c}/${n}`,bestT:(n,m,s)=>`最好：${n}块 ${m}:${String(s).padStart(2,'0')}`,noBest:'还没有完成过',notDone:'未完成',pcs:'块',exit:'🚪 退出',bye:'再见，下次见！',byeTip:'拼图已经保存好了，音乐已关闭。',byeBack:'🔄 重新开始',tabTodo:'没拼完',tabDone:'已完成',listBtn:(n)=>`📁 我的拼图（${n}）`,emptyTodo:'没有没拼完的拼图',emptyDone:'还没有拼完的拼图',title:'🧩 家庭照片拼图',newPuzzle:'做一个新拼图',myPuzzles:'我的拼图',empty:'还没有拼图，点上面的橙色按钮做一个吧',pickPhoto:'选一张照片',pickTip:'点一张示例图，或者用自己的照片',album:'从相册选',camera:'拍一张',badFile:'这张照片打不开，请换一张试试。',cantPick:'❓ 选不了照片？',adjust:'调整照片',adjustTip:'单指拖动、双指缩放，选好要拼的部分',saveImg:'🎁 送朋友玩这张（7天）',howTo:'❓ 怎么玩',sample:'点示例图',skip:'跳过',nextStep:'下一步 ▶',letsGo:'开始吧！',aidHint:'💡 看原图',aidThumb:'🖼️ 按住小图放大',tutStep:(i)=>`第 ${i} 步 / 共 3 步`,tut:[['选一张照片','点一张示例图，或者从相册选、用相机拍一张。'],['在方框里调整照片','一根手指拖动照片，两根手指放大缩小。还可以在照片上写几个字。'],['拖一块去换位置','把一块拖到另一个地方，两块就会互换。放对的块会出现 ✓，不能再动。']],tutLabel:'2026年10月制作',chooseDiff:'难度（会一直保持）',newPhoto:'🖼️ 换一张照片',next:(l,n)=>`⬆ 下一关：${l}（${n}块）`,thumbOn:'🖼️ 原图小图：显示',thumbOff:'🖼️ 原图小图：隐藏',hintOn:'💡 提示按钮：显示',hintOff:'💡 提示按钮：隐藏',harder25:'更难',harder36:'最难',timeUsed:(m,s)=>`这次用了 ${m?m+' 分 ':''}${s} 秒`,best:(m,s)=>`这个难度最好成绩：${m?m+' 分 ':''}${s} 秒`,newBest:'🎉 新的最好成绩！',easy:'简单',normal:'普通',hard:'挑战',more:'更难：',size:'文字大小：',sS:'小',labAdd:'＋ 再加一条文字',labMax:'最多 2 条',labPh:'写几个字（最多50字）',labDel:'删除这条文字',sM:'中',sL:'大',useThis:'就用这张',howMany:'要拼几块？',start:'开始拼图',done:'太棒了！拼好啦！',again:'🔁 再玩一次',home:'🏠 回主菜单',ok:'好的，我知道了',delQ:'要删除这个拼图吗？',no:'不删',yesDel:'删除',continue:'继续',replay:'再玩',finished:'已完成',pieces:'块',
  helpTitle:'选不了照片怎么办？',helpBody:'<p>可以先用示例图。想用自己的照片，请家人帮忙：</p><ul><li><b>iPhone / iPad：</b>设置 → Safari → 相机 / 照片 → 允许</li><li><b>安卓：</b>设置 → 应用 → 浏览器 → 权限 → 打开相机和照片</li><li>在微信里打开的话，点右上角“…”，选“在浏览器中打开”。</li></ul><p>照片只保存在这台设备上，不会上传。</p>',
@@ -371,15 +421,15 @@ const TXT={zh:{lvNames:['最易','简单','普通','较难','最难'],fPortrait:
  v:{hello:'Bonjour ! Faisons un puzzle photo ensemble.',pick:'Choisissez une photo.',adjust:'Glissez la photo pour choisir la partie à garder.',small:'Cette photo est un peu petite. Vous pouvez continuer ou en choisir une autre.',blurry:'Cette photo semble floue. Vous pouvez continuer ou en choisir une autre.',bad:'Impossible d’ouvrir cette photo. Essayez-en une autre.',how:'Combien de pièces ?',start:'Glissez une pièce à sa place. Elle échange avec la pièce qui s’y trouve.',resume:'Continuons.',good:['Super !','Bien joué !','Bravo !','Encore une fleur !'],hint:'Regardez l’image complète.',done:'Bravo ! C’est fini ! Voici des fleurs pour vous !',saved:'Enregistré.',help:'Essayez d’abord un exemple.',idle:'Besoin d’aide ? Touchez l’ampoule.'}}};
 
 
-Object.assign(TXT.zh,{shareExpired:'分享已过期',tagline:'珍藏回忆，拼出爱',google:'用 Google 继续',gNote:'不用另设密码，用你的 Google 账号登录',guest:'游客玩',settings:'设置',setLang:'🌐 语言',setSound:'🎵 音乐 / 🔊 语音',setAcct:'👤 账号',clearData:'🗑️ 清除本机数据',clearQ:'要清除这台设备上的全部拼图和成绩吗？',clearTip:'照片和进度会删掉，不能恢复。',clearYes:'清除',exit:'🚪 退出游戏',saveImg:'🎁 送朋友玩这张（7天）',shareOne:'🎁 送朋友'});
-Object.assign(TXT.en,{saveImg:'🎁 Share this puzzle (7 days)',shareOne:'🎁 Share',shareExpired:'This shared puzzle has expired',tagline:'Treasure memories, piece together love',google:'Continue with Google',gNote:'No new password — sign in with your Google account',guest:'Play as guest',settings:'Settings',setLang:'🌐 Language',setSound:'🎵 Music / 🔊 Voice',setAcct:'👤 Account',clearData:'🗑️ Clear data on this device',clearQ:'Delete all puzzles and scores on this device?',clearTip:'Photos and progress will be deleted for good.',clearYes:'Clear',exit:'🚪 Exit game'});
-Object.assign(TXT.fr,{saveImg:'🎁 Offrir ce puzzle (7 jours)',shareOne:'🎁 Offrir',shareExpired:'Ce puzzle partagé a expiré',tagline:'Chérir les souvenirs, assembler l’amour',google:'Continuer avec Google',gNote:'Pas de nouveau mot de passe — connectez-vous avec Google',guest:'Jouer en invité',settings:'Réglages',setLang:'🌐 Langue',setSound:'🎵 Musique / 🔊 Voix',setAcct:'👤 Compte',clearData:'🗑️ Effacer les données',clearQ:'Effacer tous les puzzles et scores de cet appareil ?',clearTip:'Les photos et la progression seront supprimées.',clearYes:'Effacer'});
+Object.assign(TXT.zh,{shareExpired:'分享已过期',tagline:'珍藏回忆，拼出爱',google:'用 Google 继续',gNote:'不用另设密码，用你的 Google 账号登录',guest:'游客玩',settings:'设置',setLang:'🌐 语言',setSound:'🎵 音乐 / 🔊 语音',setOrient:'📱 屏幕方向',orientAuto:'自动',orientPort:'竖屏',orientLand:'横屏',dirH:'横排',dirV:'竖排',shareFriend:'朋友送的',shareEndTitle:'就玩到这里',shareEndTip:'这是朋友送来的一张拼图，玩完可以关掉这个页面。',shareGetApp:'想做自己的家庭照片拼图？请另外打开「家庭照片拼图」应用。本页不会进入任何人的账号。',shareClose:'结束',setAcct:'👤 账号',clearData:'🗑️ 清除本机数据',clearQ:'要清除这台设备上的全部拼图和成绩吗？',clearTip:'照片和进度会删掉，不能恢复。',clearYes:'清除',exit:'🚪 退出游戏',saveImg:'🎁 送朋友玩这张（7天）',shareOne:'🎁 送朋友'});
+Object.assign(TXT.en,{saveImg:'🎁 Share this puzzle (7 days)',shareOne:'🎁 Share',shareExpired:'This shared puzzle has expired',tagline:'Treasure memories, piece together love',google:'Continue with Google',gNote:'No new password — sign in with your Google account',guest:'Play as guest',settings:'Settings',setLang:'🌐 Language',setSound:'🎵 Music / 🔊 Voice',setOrient:'📱 Screen',orientAuto:'Auto',orientPort:'Portrait',orientLand:'Landscape',dirH:'Horizontal',dirV:'Vertical',shareFriend:'From a friend',shareEndTitle:'That’s all for this puzzle',shareEndTip:'This is a puzzle a friend sent you. You can close this page when you finish.',shareGetApp:'Want to make your own Family Photo Puzzle? Open the app in a new page. This page will not sign you into anyone’s account.',shareClose:'Done',setAcct:'👤 Account',clearData:'🗑️ Clear data on this device',clearQ:'Delete all puzzles and scores on this device?',clearTip:'Photos and progress will be deleted for good.',clearYes:'Clear',exit:'🚪 Exit game'});
+Object.assign(TXT.fr,{saveImg:'🎁 Offrir ce puzzle (7 jours)',shareOne:'🎁 Offrir',shareExpired:'Ce puzzle partagé a expiré',tagline:'Chérir les souvenirs, assembler l’amour',google:'Continuer avec Google',gNote:'Pas de nouveau mot de passe — connectez-vous avec Google',guest:'Jouer en invité',settings:'Réglages',setLang:'🌐 Langue',setSound:'🎵 Musique / 🔊 Voix',setOrient:'📱 Écran',orientAuto:'Auto',orientPort:'Portrait',orientLand:'Paysage',dirH:'Horizontal',dirV:'Vertical',shareFriend:'Offert par un ami',shareEndTitle:'C’est tout pour ce puzzle',shareEndTip:'C’est un puzzle envoyé par un ami. Vous pouvez fermer cette page ensuite.',shareGetApp:'Envie de créer vos propres puzzles ? Ouvrez Family Photo Puzzle dans une nouvelle page. Cette page ne connecte aucun compte.',shareClose:'Terminer',setAcct:'👤 Compte',clearData:'🗑️ Effacer les données',clearQ:'Effacer tous les puzzles et scores de cet appareil ?',clearTip:'Les photos et la progression seront supprimées.',clearYes:'Effacer'});
 let LANG=localStorage.getItem('pz_lang');if(!TXT[LANG])LANG='zh'; // V1.12 默认简体中文
 const t=k=>TXT[LANG][k],V=k=>TXT[LANG].v[k];
 function applyLang(){document.documentElement.lang={zh:'zh-CN',en:'en',fr:'fr'}[LANG];document.title=t('title').replace('🧩 ','');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
  document.querySelectorAll('.langChips button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===LANG));try{window.dispatchEvent(new Event('pz-lang'))}catch(e){}if(S.labs[0]&&!S.labs[0].edited)S.labs[0].txt=t('labelDefault')(new Date());if(typeof renderLabs==='function')renderLabs();
- if($('s-play').classList.contains('on')){upd();buildQ()}if($('s-pieces').classList.contains('on'))buildChoices();buildHomeDiff();setToggles();renderList();if($('tut').classList.contains('on'))tutShow(tutI)}
+ if($('s-play').classList.contains('on')){upd();buildQ()}if($('s-pieces').classList.contains('on'))buildChoices();buildHomeDiff();setToggles();renderList();if($('tut').classList.contains('on'))tutShow(tutI);try{document.querySelectorAll('.orientBtn').forEach(b=>b.classList.toggle('sel',b.dataset.orient===orientPref()))}catch(e){}if(isShareMode())syncSharePlayUi&&syncSharePlayUi()}
 // ================= 语音 + 提示音 =================
 if(localStorage.getItem('pz_voice_reset')!=='v1.2'){localStorage.setItem('pz_voice','off');localStorage.setItem('pz_voice_reset','v1.2')} // V1.2：语音默认关闭（旧设置重置一次）
 let voiceOn=localStorage.getItem('pz_voice')==='on',vT;
@@ -410,7 +460,7 @@ function onTap(el,fn){let down=null;el.addEventListener('pointerdown',e=>{down={
  el.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const m=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(m<25){lastTap=Date.now();fn(e)}});
  el.addEventListener('click',e=>fn(e))}
 let lastTap=0;addEventListener('click',e=>{if(e.isTrusted&&Date.now()-lastTap<650){e.preventDefault();e.stopPropagation()}},true); // 吞掉 pointerup 之后浏览器补发的“幽灵点击” // 键盘 / 读屏触发
-function go(id,v){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);if(v)say(v);if(id==='s-home'||id==='s-list')renderList();if(id==='s-play')requestAnimationFrame(layout)}
+function go(id,v){if(isShareMode()&&id!=='s-play'&&id!=='s-share-end')id='s-share-end';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);if(v)say(v);if(id==='s-home'||id==='s-list')renderList();if(id==='s-play')requestAnimationFrame(layout)}
 document.querySelectorAll('[data-back]').forEach(b=>onTap(b,()=>go(b.dataset.back)));
 document.querySelectorAll('.langChips button').forEach(b=>onTap(b,()=>{LANG=b.dataset.lang;localStorage.setItem('pz_lang',LANG);applyLang()}));
 onTap($('musicBtn'),toggleMusic);
@@ -427,15 +477,16 @@ async function migrateLegacy(d){ // 旧的不分人 photo-puzzle 库 → 当前�
  try{const old=await idbOpen('photo-puzzle',false);if(old){const all=await new Promise(ok=>{const r=old.transaction('puzzles','readonly').objectStore('puzzles').getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([])});
   if(d)await new Promise(ok=>{const t=d.transaction('puzzles','readwrite');const st=t.objectStore('puzzles');all.forEach(o=>st.put(o));t.oncomplete=t.onerror=t.onabort=()=>ok()});old.close();if(d)indexedDB.deleteDatabase('photo-puzzle')}}catch(e){console.warn('legacy idb',e)}
  for(const k of Object.keys(localStorage))if(/^pz_(best_g\d+|nick)$/.test(k)){const nk=ownerKey(k.slice(3));if(localStorage.getItem(nk)==null)localStorage.setItem(nk,localStorage.getItem(k));localStorage.removeItem(k)}}
-window.pzSetOwner=async(o,legacy=true)=>{o=o||'guest';if(o===OWNER&&DB)return;OWNER=o;if(DB){try{DB.close()}catch(e){}DB=null}
+window.pzSetOwner=async(o,legacy=true)=>{o=o||'guest';if(isShareMode()){window.__shareHeldOwner=o;return}if(o===OWNER&&DB)return;OWNER=o;if(DB){try{DB.close()}catch(e){}DB=null}
  let done;const p=new Promise(ok=>done=ok);const first=dbReady;dbReady=p;
  const d=await idbOpen(o==='guest'?'photo-puzzle-guest':'photo-puzzle-u-'+o,true);if(legacy)await migrateLegacy(d);
  if(OWNER!==o){if(d)d.close();done();return}DB=d;migrated=null;try{CUR=null}catch(e){}done();idOk&&(idOk(),idOk=null);
  try{renderList()}catch(e){}window.dispatchEvent(new Event('pz-owner'))};
 setTimeout(()=>{if(!OWNER)window.pzSetOwner('guest',false)},8000); // 云端模块加不上（离线）时，8秒后按游客打开（不迁移旧库，免得把账号的拼图归给游客）
+async function shareDb(){if(SHARE_DB)return SHARE_DB;SHARE_DB=await idbOpen('photo-puzzle-share',true);try{const all=await new Promise(ok=>{if(!SHARE_DB)return ok([]);const r=SHARE_DB.transaction('puzzles','readwrite').objectStore('puzzles').getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([])});const now=Date.now();for(const p of all){if(p&&p.sharedExp&&p.sharedExp<now){try{SHARE_DB.transaction('puzzles','readwrite').objectStore('puzzles').delete(p.id)}catch(e){}}}}catch(e){}return SHARE_DB}
 function tx(mode){return DB.transaction('puzzles',mode).objectStore('puzzles')}
-async function dbPut(o){await dbReady;if(!DB)return;return new Promise(ok=>{const r=tx('readwrite').put(o);r.onsuccess=r.onerror=()=>ok()})}
-async function dbAll(){await dbReady;if(!DB)return[];return new Promise(ok=>{const r=tx('readonly').getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([])})}
+async function dbPut(o){if(isShareMode()){const d=await shareDb();if(!d)return;return new Promise(ok=>{const r=d.transaction('puzzles','readwrite').objectStore('puzzles').put(o);r.onsuccess=r.onerror=()=>ok()})}await dbReady;if(!DB)return;return new Promise(ok=>{const r=tx('readwrite').put(o);r.onsuccess=r.onerror=()=>ok()})}
+async function dbAll(){if(isShareMode()){const d=await shareDb();if(!d)return[];return new Promise(ok=>{const r=d.transaction('puzzles','readonly').objectStore('puzzles').getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([])})}await dbReady;if(!DB)return[];return new Promise(ok=>{const r=tx('readonly').getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([])})}
 function hashStr(str){let h1=0x811c9dc5,h2=0;for(let i=0;i<str.length;i+=3){const c=str.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=(h2*31+c)|0}return 'h'+(h1>>>0).toString(36)+(h2>>>0).toString(36)+str.length.toString(36)}
 function isFin(p){return p&&p.pos&&p.correct===p.pos.length&&p.pos.length>0}
 let migrated=null;
@@ -460,7 +511,7 @@ function migrate(){return migrated||(migrated=(async()=>{const all=await dbAll()
   if(changed){await dbPut(base);for(const p of L.slice(1))await dbDel(p.id)}}  // 先写合并结果，再删重复
  return true})())}
 async function findPhoto(key,src){await migrate();const all=await dbAll();return (src&&all.find(p=>p.srcKey===src))||all.find(p=>p.photoKey===key)}
-async function dbDel(id){await dbReady;return new Promise(ok=>{const r=tx('readwrite').delete(id);r.onsuccess=r.onerror=()=>ok()})}
+async function dbDel(id){if(isShareMode()){const d=await shareDb();if(!d)return;return new Promise(ok=>{const r=d.transaction('puzzles','readwrite').objectStore('puzzles').delete(id);r.onsuccess=r.onerror=()=>ok()})}await dbReady;return new Promise(ok=>{const r=tx('readwrite').delete(id);r.onsuccess=r.onerror=()=>ok()})}
 let CUR=null; // 当前拼图记录
 let listTab='todo';
 async function renderList(){await migrate();const every=(await dbAll()).sort((a,b)=>b.updatedAt-a.updatedAt);$('listBtn').textContent=t('listBtn')(every.length);const isDone=isFin;
@@ -475,9 +526,9 @@ async function renderList(){await migrate();const every=(await dbAll()).sort((a,
 onTap($('listBtn'),()=>go('s-list'));onTap($('tabTodo'),()=>{listTab='todo';renderList()});onTap($('tabDone'),()=>{listTab='done';renderList()});
 let delId=null;onTap($('delNo'),()=>$('delBox').classList.remove('on'));onTap($('delYes'),async()=>{await dbDel(delId);$('delBox').classList.remove('on');renderList()});
 let backTo='s-home';
-async function openPuzzle(p,replay){if(p.sharedExp&&p.sharedExp<Date.now()){alert(t('shareExpired'));return}await migrate();S.n=GRID[p.n]?p.n:12;CUR=p;if(replay){CUR.pos=null;CUR.playMs=0;CUR.swaps=0}startPuzzle(!replay)}
+async function openPuzzle(p,replay){if(p.sharedExp&&p.sharedExp<Date.now()){alert(t('shareExpired'));if(isShareMode()){try{if(p.id)await dbDel(p.id)}catch(e){}goShareEnd()}return}await migrate();S.n=GRID[p.n]?p.n:12;CUR=p;if(replay){CUR.pos=null;CUR.playMs=0;CUR.swaps=0}startPuzzle(!replay)}
 // ================= 示例图 =================
-const S={img:null,cx:0,cy:0,scale:1,base:1,n:3,square:null,quality:null,labs:[{txt:'',x:.5,y:.88,size:'M',edited:false}],act:0};const LMAX=2,LCH=50,LPOS=[[.5,.88],[.5,.72]];
+const S={img:null,cx:0,cy:0,scale:1,base:1,n:3,square:null,quality:null,labs:[{txt:'',x:.5,y:.88,size:'M',dir:'h',edited:false}],act:0};const LMAX=2,LCH=50,LPOS=[[.5,.88],[.5,.72]];
 const SAMPLES=[
  c=>{let g=c.createLinearGradient(0,0,0,800);g.addColorStop(0,'#74C0FC');g.addColorStop(1,'#D0EBFF');c.fillStyle=g;c.fillRect(0,0,800,800);c.fillStyle='#FCC419';c.beginPath();c.arc(620,170,90,0,7);c.fill();c.fillStyle='#51CF66';c.fillRect(0,560,800,240);c.fillStyle='#E03131';c.fillRect(200,380,260,200);c.fillStyle='#862E9C';c.beginPath();c.moveTo(170,390);c.lineTo(330,250);c.lineTo(490,390);c.fill();c.fillStyle='#fff';c.fillRect(290,470,80,110);c.fillStyle='#2F9E44';for(let i=0;i<3;i++){c.beginPath();c.arc(580+i*70,520,45,0,7);c.fill()}},
  c=>{c.fillStyle='#FFE8CC';c.fillRect(0,0,800,800);['#FA5252','#FD7E14','#FAB005','#40C057','#228BE6','#7950F2'].forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(400,800,700-i*90,Math.PI,0);c.fill()});c.fillStyle='#FFE8CC';c.beginPath();c.arc(400,800,160,Math.PI,0);c.fill();c.fillStyle='#fff';[[120,120],[600,90]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,50,0,7);c.arc(x+50,y,60,0,7);c.arc(x+100,y,45,0,7);c.fill()})},
@@ -507,19 +558,27 @@ function afterLoad(){const im=S.img,mn=im.origMin||Math.min(im.width,im.height);
  go('s-crop');setFrame(im.height>im.width||(im.height===im.width&&innerHeight>=innerWidth));tryFace(im)}
 async function tryFace(im){if(!('FaceDetector'in window))return;try{const fs=await new FaceDetector().detect(im);if(fs.length){let x1=1e9,y1=1e9,x2=0,y2=0;fs.forEach(f=>{const b=f.boundingBox;x1=Math.min(x1,b.x);y1=Math.min(y1,b.y);x2=Math.max(x2,b.x+b.width);y2=Math.max(y2,b.y+b.height)});S.cx=(x1+x2)/2;S.cy=(y1+y2)/2;drawCrop()}}catch(e){}}
 const FS={S:34,M:52,L:76};
-function labelRect(ctx,L){const txt=(L.txt||'').trim().slice(0,LCH);if(!txt)return null;let fs=Math.round(FS[L.size||'M']*Math.min(FW,FH)/600);const F=f=>`bold ${f}px "PingFang SC","Noto Sans CJK SC",sans-serif`;ctx.font=F(fs);const tw=ctx.measureText(txt).width,mx=FW-12;if(tw+fs*.8>mx){fs=Math.floor(fs*mx/(tw+fs*.8));ctx.font=F(fs)}const w=ctx.measureText(txt).width+fs*.8,h=fs*1.5;
- let x=L.x*FW-w/2,y=L.y*FH-h/2;x=Math.max(4,Math.min(FW-4-w,x));y=Math.max(4,Math.min(FH-4-h,y));return{txt,fs,x,y,w,h}}
-function drawLabel(ctx,r){if(!r)return;ctx.save();ctx.fillStyle='rgba(255,255,255,.82)';const R=r.h/2;ctx.beginPath();ctx.roundRect?ctx.roundRect(r.x,r.y,r.w,r.h,R):ctx.rect(r.x,r.y,r.w,r.h);ctx.fill();ctx.fillStyle='#1E1E1E';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(r.txt,r.x+r.w/2,r.y+r.h/2+2);ctx.restore()}
+function labelRect(ctx,L){const txt=(L.txt||'').trim().slice(0,LCH);if(!txt)return null;const vert=(L.dir||'h')==='v';let fs=Math.round(FS[L.size||'M']*Math.min(FW,FH)/600);const F=f=>`bold ${f}px "PingFang SC","Noto Sans CJK SC",sans-serif`;ctx.font=F(fs);
+ if(!vert){const tw=ctx.measureText(txt).width,mx=FW-12;if(tw+fs*.8>mx){fs=Math.floor(fs*mx/(tw+fs*.8));ctx.font=F(fs)}const w=ctx.measureText(txt).width+fs*.8,h=fs*1.5;
+  let x=L.x*FW-w/2,y=L.y*FH-h/2;x=Math.max(4,Math.min(FW-4-w,x));y=Math.max(4,Math.min(FH-4-h,y));return{txt,fs,x,y,w,h,vert:false}}
+ const chars=[...txt],pad=fs*.4,lh=fs*1.18;let h=chars.length*lh+pad,w=fs+pad*1.6;const my=FH-12;if(h>my){const k=my/h;fs=Math.max(14,Math.floor(fs*k));ctx.font=F(fs);h=chars.length*(fs*1.18)+fs*.4;w=fs+fs*.4*1.6}
+ let x=L.x*FW-w/2,y=L.y*FH-h/2;x=Math.max(4,Math.min(FW-4-w,x));y=Math.max(4,Math.min(FH-4-h,y));return{txt,fs,x,y,w,h,vert:true,chars}}
+function drawLabel(ctx,r){if(!r)return;ctx.save();ctx.fillStyle='rgba(255,255,255,.82)';const R=Math.min(r.w,r.h)/2;ctx.beginPath();ctx.roundRect?ctx.roundRect(r.x,r.y,r.w,r.h,R):ctx.rect(r.x,r.y,r.w,r.h);ctx.fill();ctx.fillStyle='#1E1E1E';ctx.textAlign='center';ctx.textBaseline='middle';
+ if(!r.vert){ctx.fillText(r.txt,r.x+r.w/2,r.y+r.h/2+2);ctx.restore();return}
+ const F=f=>`bold ${f}px "PingFang SC","Noto Sans CJK SC",sans-serif`;ctx.font=F(r.fs);const chars=r.chars||[...r.txt],lh=r.fs*1.18,cx=r.x+r.w/2,y0=r.y+(r.h-chars.length*lh)/2+lh/2;
+ const rot=/[-–—…~～:：;；!！?？(（)）\[\]【】《》〈〉「」『』]/;
+ chars.forEach((ch,i)=>{const y=y0+i*lh;if(rot.test(ch)){ctx.save();ctx.translate(cx,y);ctx.rotate(Math.PI/2);ctx.fillText(ch,0,0);ctx.restore()}else ctx.fillText(ch,cx,y)});ctx.restore()}
 function clamp(){const hw=FW/2/S.scale,hh=FH/2/S.scale;S.cx=Math.max(hw,Math.min(S.img.width-hw,S.cx));S.cy=Math.max(hh,Math.min(S.img.height-hh,S.cy))}
 function drawCrop(guide=true){if(!S.img)return;clamp();const c=$('cropCv').getContext('2d'),hw=FW/2/S.scale,hh=FH/2/S.scale;c.drawImage(S.img,S.cx-hw,S.cy-hh,hw*2,hh*2,0,0,FW,FH);S.lr=S.labs.map((L,i)=>{const r=labelRect(c,L);drawLabel(c,r);if(r&&guide){c.save();c.setLineDash([10,8]);c.strokeStyle=i===S.act?'#E8590C':'rgba(30,30,30,.55)';c.lineWidth=i===S.act?4:2;c.strokeRect(r.x-4,r.y-4,r.w+8,r.h+8);c.restore()}return r})}
 function zoomBy(f,cx=FW/2,cy=FH/2){const ns=Math.max(S.base,Math.min(S.base*4,S.scale*f));const ix=S.cx+(cx-FW/2)/S.scale,iy=S.cy+(cy-FH/2)/S.scale;S.scale=ns;S.cx=ix-(cx-FW/2)/ns;S.cy=iy-(cy-FH/2)/ns;drawCrop()}
 onTap($('zoomIn'),()=>zoomBy(1.25));onTap($('zoomOut'),()=>zoomBy(.8));
-function syncSz(){const L=S.labs[S.act];document.querySelectorAll('.sz').forEach(x=>x.classList.toggle('sel',!!L&&x.dataset.s===L.size))}
+function syncSz(){const L=S.labs[S.act];document.querySelectorAll('.sz').forEach(x=>x.classList.toggle('sel',!!L&&x.dataset.s===L.size));document.querySelectorAll('.dirBtn').forEach(x=>x.classList.toggle('sel',!!L&&(L.dir||'h')===x.dataset.dir))}
 function renderLabs(){const box=$('labList');if(!box)return;box.innerHTML='';S.labs.forEach((L,i)=>{const r=document.createElement('div');r.className='labRow'+(i===S.act?' act':'');r.innerHTML=`<span class="ln">${i+1}</span><input type="text" maxlength="${LCH}"><button class="btn small lx" aria-label="${t('labDel')}">✕</button>`;const inp=r.querySelector('input');inp.value=L.txt;inp.placeholder=t('labPh');inp.oninput=()=>{if(inp.value.length>LCH)inp.value=inp.value.slice(0,LCH);L.txt=inp.value;L.edited=true;drawCrop()};inp.onfocus=()=>{S.act=i;box.querySelectorAll('.labRow').forEach((x,j)=>x.classList.toggle('act',j===i));syncSz();drawCrop()};onTap(r.querySelector('.lx'),()=>{S.labs.splice(i,1);S.act=Math.max(0,Math.min(S.act,S.labs.length-1));renderLabs();drawCrop()});box.appendChild(r)});
  const full=S.labs.length>=LMAX;$('labAdd').textContent=t('labAdd');$('labAdd').style.display=full?'none':'';$('labMax').textContent=full?t('labMax'):'';syncSz()}
-onTap($('labAdd'),()=>{if(S.labs.length>=LMAX)return;const used=S.labs.map(L=>L.y);const p=LPOS.find(q=>!used.includes(q[1]))||LPOS[S.labs.length];S.labs.push({txt:'',x:p[0],y:p[1],size:(S.labs[S.act]||{}).size||'M',edited:true});S.act=S.labs.length-1;renderLabs();drawCrop();const ins=$('labList').querySelectorAll('input');ins[ins.length-1].focus()});
+onTap($('labAdd'),()=>{if(S.labs.length>=LMAX)return;const used=S.labs.map(L=>L.y);const p=LPOS.find(q=>!used.includes(q[1]))||LPOS[S.labs.length];S.labs.push({txt:'',x:p[0],y:p[1],size:(S.labs[S.act]||{}).size||'M',dir:(S.labs[S.act]||{}).dir||'h',edited:true});S.act=S.labs.length-1;renderLabs();drawCrop();const ins=$('labList').querySelectorAll('input');ins[ins.length-1].focus()});
 renderLabs();
 document.querySelectorAll('.sz').forEach(b=>onTap(b,()=>{const L=S.labs[S.act];if(L)L.size=b.dataset.s;syncSz();drawCrop()}));
+document.querySelectorAll('.dirBtn').forEach(b=>onTap(b,()=>{const L=S.labs[S.act];if(L)L.dir=b.dataset.dir;syncSz();drawCrop()}));
 let cd=null;const cb=$('cropBox'),PT=new Map();let pinch=null;
 function cropXY(e){const r=cb.getBoundingClientRect(),k=FW/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k,k]}
 cb.onpointerdown=e=>{cb.setPointerCapture(e.pointerId);PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -529,7 +588,7 @@ cb.onpointermove=e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,{x:e.clie
  if(pinch&&PT.size>=2){const [a,b]=[...PT.values()],d=Math.hypot(a.x-b.x,a.y-b.y);const r=cb.getBoundingClientRect(),k=FW/r.width;zoomBy(pinch.s*d/pinch.d/S.scale,((a.x+b.x)/2-r.left)*k,((a.y+b.y)/2-r.top)*k);return}
  if(!cd)return;const dx=(e.clientX-cd.x)*cd.k,dy=(e.clientY-cd.y)*cd.k;if(cd.label){const L=S.labs[cd.li];L.x=Math.max(0,Math.min(1,cd.lx+dx/FW));L.y=Math.max(0,Math.min(1,cd.ly+dy/FH))}else{S.cx=cd.cx-dx/S.scale;S.cy=cd.cy-dy/S.scale}drawCrop()};
 cb.onpointerup=cb.onpointercancel=e=>{PT.delete(e.pointerId);if(PT.size<2)pinch=null;if(PT.size===0)cd=null;else cd=null};
-onTap($('toPieces'),async()=>{drawCrop(false);const sq=document.createElement('canvas');sq.width=FW;sq.height=FH;sq.getContext('2d').drawImage($('cropCv'),0,0);drawCrop();S.square=sq;S.label=S.labs.map(L=>(L.txt||'').trim()).filter(Boolean).join(' · ');
+onTap($('toPieces'),async()=>{drawCrop(false);const sq=document.createElement('canvas');sq.width=FW;sq.height=FH;sq.getContext('2d').drawImage($('cropCv'),0,0);drawCrop();S.square=sq;S.label=S.labs.map(L=>(L.txt||'').trim()).filter(Boolean).join(' · ');S.labsMeta=S.labs.map(L=>({txt:L.txt,x:L.x,y:L.y,size:L.size||'M',dir:L.dir||'h',edited:!!L.edited}));
  {const k=Math.min(300/FW,300/FH),pc=$('previewCv').getContext('2d');pc.clearRect(0,0,300,300);pc.drawImage(sq,(300-FW*k)/2,(300-FH*k)/2,FW*k,FH*k)}S.n=getN();backTo='s-home';await newRecord(S.square,S.label,S.n);startPuzzle(false)}); // V1.3：难度在主菜单选，直接开始
 // V1.7：长方形网格。难度用总块数表示：6=2×3, 12=3×4, 20=4×5, 30=5×6, 48=6×8（短边×长边）
 const LV=[6,12,20,30,48],GRID={6:[2,3],12:[3,4],20:[4,5],30:[5,6],48:[6,8]};
@@ -550,9 +609,9 @@ function buildChoices(){const box=$('pieceChoices');box.innerHTML='';LV.forEach(
 function mkThumb(sq){const th=document.createElement('canvas');th.width=th.height=200;const m=Math.min(sq.width,sq.height);th.getContext('2d').drawImage(sq,(sq.width-m)/2,(sq.height-m)/2,m,m,0,0,200,200);return th}
 async function newRecord(sq,label,n){const now=Date.now(),thumb=mkThumb(sq),aspect=sq.width/sq.height;
  const image=sq.toDataURL('image/jpeg',.88),key=hashStr(image),src=S.srcKey||null,old=await findPhoto(key,src);
- if(old){CUR=old;Object.assign(CUR,{n,aspect,pos:null,correct:0,playMs:0,swaps:0,label,image,photoKey:key,srcKey:src||old.srcKey,thumb:thumb.toDataURL('image/jpeg',.8)});return}  // 同一张照片（同一来源）只保留一条，用最新裁剪  // 同一张照片只保留一条记录
- CUR={id:'pz_'+now.toString(36)+Math.random().toString(36).slice(2,6),photoKey:key,srcKey:src,schemaVersion:5,aspect,createdAt:now,updatedAt:now,label,image,thumb:thumb.toDataURL('image/jpeg',.8),n,pos:null,correct:0,playMs:0,swaps:0,done:{},bestMs:{}}}
-onTap($('startPlay'),async()=>{backTo='s-home';await newRecord(S.square,S.label,S.n);startPuzzle(false)});
+ if(old){CUR=old;Object.assign(CUR,{n,aspect,pos:null,correct:0,playMs:0,swaps:0,label,labs:S.labsMeta||old.labs||null,image,photoKey:key,srcKey:src||old.srcKey,thumb:thumb.toDataURL('image/jpeg',.8)});return}  // 同一张照片（同一来源）只保留一条，用最新裁剪  // 同一张照片只保留一条记录
+ CUR={id:'pz_'+now.toString(36)+Math.random().toString(36).slice(2,6),photoKey:key,srcKey:src,schemaVersion:5,aspect,createdAt:now,updatedAt:now,label,labs:S.labsMeta||null,image,thumb:thumb.toDataURL('image/jpeg',.8),n,pos:null,correct:0,playMs:0,swaps:0,done:{},bestMs:{}}}
+onTap($('startPlay'),async()=>{if(isShareMode())return;backTo='s-home';await newRecord(S.square,S.label,S.n);startPuzzle(false)});
 // ================= 拼图：单一方框 + 互换 =================
 let pos=[],els=[],cell=100,CW=100,CH=100,COLS=3,ROWS=4,sel=-1,lock=false,idleT;
 function shuffle(N){const na=N<=6?1:2;const all=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
@@ -566,16 +625,16 @@ function fmt(ms){const s=Math.max(1,Math.round(ms/1000));return[Math.floor(s/60)
 function startPuzzle(resume){document.body.classList.remove('ending');runFrom=0;if(!resume&&CUR){CUR.playMs=0;CUR.swaps=0}buildQ();document.body.classList.remove('ending');$('celebrate').classList.remove('on');document.querySelectorAll('.petal').forEach(e=>e.remove());const N=S.n,b=$('board');({cols:COLS,rows:ROWS}=gridFor(N,CUR.aspect||1));b.innerHTML='';sel=-1;lock=false;closeQ();
  pos=(resume&&CUR.pos&&CUR.pos.length===N)?CUR.pos.slice():shuffle(N);const url=CUR.image;els=[];
  for(let k=0;k<N;k++){const d=document.createElement('div');d.className='pc';d.dataset.k=k;d.style.backgroundImage=`url(${url})`;b.appendChild(d);els[k]=d}
- go('s-play');clearTimeout(vT);$('voice').classList.add('hide');try{speechSynthesis.cancel()}catch(e){}layout();$('thumb').style.backgroundImage=`url(${url})`;$('bigThumbImg').src=url;
+ go('s-play');syncSharePlayUi();clearTimeout(vT);$('voice').classList.add('hide');try{speechSynthesis.cancel()}catch(e){}layout();$('thumb').style.backgroundImage=`url(${url})`;$('bigThumbImg').src=url;
  const pk=document.createElement('div');pk.className='peek';pk.id='peek';pk.style.backgroundImage=`url(${url})`;b.appendChild(pk);onTap(pk,hidePeek);
  pos.forEach((k,c)=>{if(k===c)els[k].classList.add('ok')});upd();persist();setToggles();tStart()}
 function cellOf(k){return pos.indexOf(k)}
-function layout(){if(!$('s-play').classList.contains('on')||!els.length)return;const w=$('boardWrap'),A=CUR.aspect||1;const extra=document.body.classList.contains('ending')&&innerHeight>innerWidth?$('endPanel').offsetHeight+16:0;
+function layout(){if(!$('s-play').classList.contains('on')||!els.length)return;const w=$('boardWrap'),A=CUR.aspect||1;const extra=document.body.classList.contains('ending')&&!layoutIsLand()?$('endPanel').offsetHeight+16:0;
  const aw=w.clientWidth-6,ah=w.clientHeight-6-extra;let bw=Math.min(aw,ah*A),bh=bw/A;CW=Math.floor(bw/COLS);CH=Math.floor(bh/ROWS);bw=CW*COLS;bh=CH*ROWS;cell=Math.min(CW,CH);
  const b=$('board');b.style.width=bw+'px';b.style.height=bh+'px';
  b.style.setProperty('--cell',cell+'px');els.forEach((d,k)=>{d.style.width=CW+'px';d.style.height=CH+'px';d.style.backgroundSize=`${bw}px ${bh}px`;d.style.backgroundPosition=`${-(k%COLS)*CW}px ${-Math.floor(k/COLS)*CH}px`;place(k,true)});}
 function place(k,instant){const c=cellOf(k),d=els[k];if(instant){d.style.transition='none'}d.style.transform=`translate(${(c%COLS)*CW}px,${Math.floor(c/COLS)*CH}px)`;if(instant){void d.offsetWidth;d.style.transition=''}}
-addEventListener('resize',()=>requestAnimationFrame(layout));addEventListener('orientationchange',()=>setTimeout(layout,250));
+addEventListener('resize',()=>{applyOrient();requestAnimationFrame(layout)});addEventListener('orientationchange',()=>setTimeout(()=>{applyOrient();layout()},250));
 function liveMs(){return CUR?(CUR.playMs||0)+(runFrom?performance.now()-runFrom:0):0}
 function clock(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function upd(){const c=pos.filter((v,i)=>v===i).length;$('progress').textContent=`⏱${clock(liveMs())} · ${c}/${pos.length}`;return c}
@@ -583,14 +642,14 @@ setInterval(()=>{if(pos.length&&$('s-play').classList.contains('on'))upd()},500)
 // V1.6：拼图页快捷难度（只改这张照片，不改主菜单难度）
 function buildQ(){$('qBtn').textContent=gridTxt(S.n)+' ▾';const q=$('qDiff');q.innerHTML='';LV.forEach(n=>{const b=document.createElement('button');b.className='btn'+(n===S.n?' sel':'');b.dataset.qn=n;b.innerHTML=`<span>${levelName(n)} ${gridTxt(n)}</span><small>${n} ${t('pcs')}</small>`;onTap(b,()=>{closeQ();askQ(n)});q.appendChild(b)})}
 function openQ(){const q=$('qDiff'),r=$('qBtn').getBoundingClientRect();q.classList.add('on');$('qShade').classList.add('on');const qw=q.offsetWidth,qh=q.offsetHeight;
- let x=innerWidth>innerHeight?r.right+6:Math.min(innerWidth-qw-6,Math.max(6,r.left+r.width/2-qw/2)),y=innerWidth>innerHeight?Math.max(6,Math.min(innerHeight-qh-6,r.top-qh/2)):r.bottom+6;q.style.left=x+'px';q.style.top=y+'px'}
+ const land=layoutIsLand();let x=land?Math.max(6,r.left-qw-6):Math.min(innerWidth-qw-6,Math.max(6,r.left+r.width/2-qw/2)),y=land?Math.max(6,Math.min(innerHeight-qh-6,r.top)):r.bottom+6;q.style.left=x+'px';q.style.top=y+'px'}
 function closeQ(){$('qDiff').classList.remove('on');$('qShade').classList.remove('on')}
 onTap($('qBtn'),()=>{$('qDiff').classList.contains('on')?closeQ():openQ()});onTap($('qShade'),closeQ);
 let qTarget=0;function inProgress(){return !lock&&CUR&&((CUR.swaps||0)>0||(CUR.swaps==null&&(CUR.playMs||0)>3000))}
 function askQ(n){if(n===S.n)return;if(inProgress()){qTarget=n;$('qQ').textContent=t('qQ')(n);$('qBox').classList.add('on')}else switchQ(n)}
 function switchQ(n){tStop();$('qBox').classList.remove('on');S.n=n;Object.assign(CUR,{n,pos:null,correct:0,playMs:0,swaps:0});startPuzzle(false)}
 onTap($('qYes'),()=>switchQ(qTarget));onTap($('qNo'),()=>$('qBox').classList.remove('on'));
-function persist(){if(!CUR)return;if(runFrom){tStop();tStart()}CUR.pos=pos.slice();CUR.correct=pos.filter((v,i)=>v===i).length;CUR.n=S.n;CUR.updatedAt=Date.now();dbPut(CUR);try{window.pzCloud&&pzCloud.onSave(CUR)}catch(e){}}
+function persist(){if(!CUR)return;if(runFrom){tStop();tStart()}CUR.pos=pos.slice();CUR.correct=pos.filter((v,i)=>v===i).length;CUR.n=S.n;CUR.updatedAt=Date.now();dbPut(CUR);try{if(!isShareMode()&&window.pzCloud)pzCloud.onSave(CUR)}catch(e){}}
 function idle(){} // V1.2：去掉 40 秒语音提醒
 function swap(c1,c2){if(c1===c2||pos[c1]===c1||pos[c2]===c2)return;const a=pos[c1],b=pos[c2];pos[c1]=b;pos[c2]=a;CUR.swaps=(CUR.swaps||0)+1;place(a);place(b);clearHint();
  const newly=[c1,c2].filter(c=>pos[c]===c);newly.forEach(c=>{els[c].classList.add('ok');petals(c)});
@@ -616,25 +675,30 @@ onTap($('hintBtn'),()=>{if(lock)return;const p=$('peek');if(!p)return;clearSel()
 // 右上角原图缩略图：按住放大，松开隐藏
 (()=>{const th=$('thumb'),big=$('bigThumb');const on=e=>{e.preventDefault();th.setPointerCapture&&th.setPointerCapture(e.pointerId);big.classList.add('on')},off=()=>big.classList.remove('on');
  th.addEventListener('pointerdown',on);th.addEventListener('pointerup',off);th.addEventListener('pointercancel',off);th.addEventListener('lostpointercapture',off);th.addEventListener('contextmenu',e=>e.preventDefault())})();
-onTap($('playBack'),()=>{tStop();persist();go(backTo)});
+onTap($('playBack'),()=>{tStop();persist();if(isShareMode())goShareEnd();else go(backTo)});
 function celebrate(){document.body.classList.add('ending');requestAnimationFrame(layout);tStop();persist();els.forEach(e=>e.classList.remove('ok'));
- const ms=CUR.playMs||0,n=S.n;CUR.done=CUR.done||{};CUR.bestMs=CUR.bestMs||{};CUR.done[n]=true;if(!CUR.bestMs[n]||ms<CUR.bestMs[n])CUR.bestMs[n]=Math.round(ms);persist();const key=ownerKey('best_g'+n),prev=+localStorage.getItem(key)||0,isBest=!prev||ms<prev;if(isBest){localStorage.setItem(key,Math.round(ms));try{window.pzCloud&&pzCloud.onBest(n,ms)}catch(e){}}
+ const ms=CUR.playMs||0,n=S.n;CUR.done=CUR.done||{};CUR.bestMs=CUR.bestMs||{};CUR.done[n]=true;if(!CUR.bestMs[n]||ms<CUR.bestMs[n])CUR.bestMs[n]=Math.round(ms);persist();let prev=0,isBest=true;if(!isShareMode()){const key=ownerKey('best_g'+n);prev=+localStorage.getItem(key)||0;isBest=!prev||ms<prev;if(isBest){localStorage.setItem(key,Math.round(ms));try{window.pzCloud&&pzCloud.onBest(n,ms)}catch(e){}}}
  $('timeLine').textContent=t('timeUsed')(...fmt(ms));$('bestLine').textContent=isBest&&prev?t('newBest'):t('best')(...fmt(isBest?ms:prev));if(isBest&&prev)chime([659,784,988,1319],.3);
  const nb=$('nextLvl'),nx=LV[LV.indexOf(n)+1];nb.style.display='';nb.textContent=nx?t('next')(levelName(nx)+' '+gridTxt(nx),nx):t('again'); // V1.12：没有下一关就是「再玩一次」，不再留空
- window.__last={ms,best:isBest,prev};try{window.dispatchEvent(new CustomEvent('pz-done',{detail:{n,ms:Math.round(ms),grid:gridTxt(n)}}))}catch(e){}$('celebrate').classList.add('on');$('bouquetWrap').classList.remove('fade');setTimeout(()=>$('bouquetWrap').classList.add('fade'),2600);chime([523,659,784,1047],.4);
+ window.__last={ms,best:isBest,prev};try{window.dispatchEvent(new CustomEvent('pz-done',{detail:{n,ms:Math.round(ms),grid:gridTxt(n)}}))}catch(e){}syncSharePlayUi();$('celebrate').classList.add('on');$('bouquetWrap').classList.remove('fade');setTimeout(()=>$('bouquetWrap').classList.add('fade'),2600);chime([523,659,784,1047],.4);
  const fl=['🌸','🌼','🌷','🌺','🌹','💮','🌻'];for(let i=0;i<24;i++){const p=document.createElement('div');p.className='petal';p.textContent=fl[i%fl.length];p.style.left=Math.random()*100+'vw';p.style.fontSize=(24+Math.random()*36)+'px';p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(p)}}
 onTap($('saveImg'),()=>CUR&&window.PZsharePuzzle?window.PZsharePuzzle(CUR):alert(t('title')));
-// V1.13：朋友打开 ?share= 链接 → 只放这一张拼图（存在朋友本机，7天后不能再玩）
-window.pzOpenShared=async(d,token)=>{const id='sh_'+token;let p=(await dbAll()).find(x=>x.id===id);const im=await loadImg(d.img);const aspect=im?im.naturalWidth/im.naturalHeight:.75;
- if(!p){const th=document.createElement('canvas');if(im){th.width=im.naturalWidth;th.height=im.naturalHeight;th.getContext('2d').drawImage(im,0,0)}const now=Date.now();p={id,photoKey:'share_'+token,srcKey:null,schemaVersion:5,aspect,createdAt:now,updatedAt:now,label:d.labels||'',image:d.img,thumb:im?mkThumb(th).toDataURL('image/jpeg',.8):d.img,n:GRID[d.grid]?d.grid:12,pos:null,correct:0,playMs:0,swaps:0,done:{},bestMs:{},sharedExp:d.expiresAt};await dbPut(p)}
- sessionStorage.setItem('pz_entered','1');backTo='s-home';openPuzzle(p,false)};
+// V1.13 / V1.18：朋友打开 ?share= 链接 → 只玩这一张（独立 photo-puzzle-share 库，不进账号）
+function syncSharePlayUi(){const sh=isShareMode();if($('shareTag'))$('shareTag').style.display=sh?'':'none';if($('saveImg'))$('saveImg').style.display=sh?'none':'';if($('newPhoto'))$('newPhoto').style.display=sh?'none':'';if($('homeBtn'))$('homeBtn').textContent=sh?t('shareClose'):t('home');if($('fbOpen'))$('fbOpen').style.display='none';if($('bestLine'))$('bestLine').style.display=sh?'none':''}
+window.pzOpenShared=async(d,token)=>{enterShareMode();
+ if(!d||!(d.expiresAt>Date.now())||typeof d.img!=='string'){window.__shareState='expired';goShareEnd();alert(t('shareExpired'));return}
+ const id='sh_'+token;await shareDb();let p=(await dbAll()).find(x=>x.id===id);
+ if(p&&p.sharedExp&&p.sharedExp<Date.now()){try{await dbDel(id)}catch(e){}p=null;window.__shareState='expired';goShareEnd();alert(t('shareExpired'));return}
+ const im=await loadImg(d.img);const aspect=im?im.naturalWidth/im.naturalHeight:.75;
+ if(!p){const th=document.createElement('canvas');if(im){th.width=im.naturalWidth;th.height=im.naturalHeight;th.getContext('2d').drawImage(im,0,0)}const now=Date.now();p={id,photoKey:'share_'+token,srcKey:null,schemaVersion:5,aspect,createdAt:now,updatedAt:now,label:d.labels||t('shareFriend'),image:d.img,thumb:im?mkThumb(th).toDataURL('image/jpeg',.8):d.img,n:GRID[d.grid]?d.grid:12,pos:null,correct:0,playMs:0,swaps:0,done:{},bestMs:{},sharedExp:d.expiresAt,fromFriend:true};await dbPut(p)}
+ backTo='s-share-end';syncSharePlayUi();openPuzzle(p,false)};
 window.pzCur=()=>CUR;
 async function saveImage(){const c=document.createElement('canvas');const x=c.getContext('2d');const im=new Image();im.src=CUR.image;await im.decode().catch(()=>{});const k=1200/Math.max(im.naturalWidth||1,im.naturalHeight||1);c.width=Math.round((im.naturalWidth||1)*k);c.height=Math.round((im.naturalHeight||1)*k);x.drawImage(im,0,0,c.width,c.height);
  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const name=(CUR.label||'puzzle').replace(/[\\/:*?"<>|\s]+/g,'_')+'.png';window.__lastSave={size:blob.size,name};
  try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:t('title')});window.__lastSave.via='share';return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();window.__lastSave.via='download';setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 onTap($('nextLvl'),()=>{const n=LV[LV.indexOf(S.n)+1];if(!n){CUR.pos=null;CUR.playMs=0;CUR.swaps=0;startPuzzle(false);return}setHomeN(n);S.n=n;Object.assign(CUR,{n,pos:null,correct:0,playMs:0,swaps:0});startPuzzle(false)});
-onTap($('newPhoto'),()=>{document.body.classList.remove('ending');$('celebrate').classList.remove('on');document.querySelectorAll('.petal').forEach(e=>e.remove());go('s-source')});onTap($('homeBtn'),()=>{document.body.classList.remove('ending');$('celebrate').classList.remove('on');document.querySelectorAll('.petal').forEach(e=>e.remove());go('s-home')});
+onTap($('newPhoto'),()=>{if(isShareMode()){goShareEnd();return}document.body.classList.remove('ending');$('celebrate').classList.remove('on');document.querySelectorAll('.petal').forEach(e=>e.remove());go('s-source')});onTap($('homeBtn'),()=>{if(isShareMode()){goShareEnd();return}document.body.classList.remove('ending');$('celebrate').classList.remove('on');document.querySelectorAll('.petal').forEach(e=>e.remove());go('s-home')});
 // ================= 启动 =================
 // ===== V1.4 首次教程 =====
 let tutI=0;
@@ -653,13 +717,15 @@ onTap($('exitBtn'),()=>{try{if(CUR&&$('s-play').classList.contains('on'))persist
  go('s-bye');try{window.close()}catch(e){}});
 onTap($('byeBack'),()=>{exited=false;go('s-home');resumeAudio()});
 // ===== V1.12 开屏 / 设置 =====
-function enterHome(){sessionStorage.setItem('pz_entered','1');go('s-home');if(!localStorage.getItem('pz_tut'))tutOpen()}
+function enterHome(){if(isShareMode()){if($('s-play')&&$('s-play').classList.contains('on'))return;goShareEnd();return}sessionStorage.setItem('pz_entered','1');go('s-home');if(!localStorage.getItem('pz_tut'))tutOpen()}
 window.enterHome=enterHome;
 onTap($('entryGuest'),()=>{sessionStorage.setItem('pz_entry','guest');enterHome()});
 onTap($('setBtn'),()=>go('s-settings'));
 onTap($('clearBtn'),()=>$('clearBox').classList.add('on'));onTap($('clearNo'),()=>$('clearBox').classList.remove('on'));
 onTap($('clearYes'),async()=>{const all=await dbAll();for(const p of all)await dbDel(p.id);Object.keys(localStorage).filter(k=>/^pz_(tut|trial)/.test(k)||k.startsWith(ownerKey('best_g'))).forEach(k=>localStorage.removeItem(k));CUR=null;$('clearBox').classList.remove('on');renderList();go('s-home')});
 setMusicBtns();applyLang();
-if(sessionStorage.getItem('pz_entered'))enterHome(); // 本次已进过 → 刷新不再回开屏
+document.querySelectorAll('.orientBtn').forEach(b=>onTap(b,()=>{localStorage.setItem('pz_orient',b.dataset.orient);applyOrient()}));
+applyOrient();
+if(!isShareMode()&&sessionStorage.getItem('pz_entered'))enterHome(); // 本次已进过 → 刷新不再回开屏（分享模式不进首页）
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

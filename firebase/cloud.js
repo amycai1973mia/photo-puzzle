@@ -12,6 +12,7 @@ const zh = () => LG() === 'zh';
 const T = (a, b, c) => ({ zh: a, en: b, fr: c || b })[LG()];
 let user = null, authMods = null;
 const NK = () => window.pzOwnerKey ? window.pzOwnerKey('nick') : 'pz_guest_nick'; // V1.16 昵称按身份分开
+const shareMode = () => !!(window.pzIsShareMode && window.pzIsShareMode());
 const setOwner = async u => { try { if (window.pzSetOwner) await window.pzSetOwner(u ? u.uid : 'guest'); } catch (e) { console.warn('owner', e); } };
 const AM = async () => authMods || (authMods = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'));
 
@@ -69,12 +70,12 @@ const pick = p => ({ n: p.n, pos: p.pos || null, correct: p.correct || 0, playMs
   done: p.done || {}, bestMs: p.bestMs || {}, label: (p.label && p.label.txt) || (typeof p.label === 'string' ? p.label : '') || '' });
 let timers = {};
 function onSave(p) {
-  if (!user || !p || !p.id) return;
+  if (!user || !p || !p.id || shareMode()) return;
   clearTimeout(timers[p.id]);
   timers[p.id] = setTimeout(() => saveProgress(user.uid, p.id, pick(p)).catch(e => console.warn('cloud save', e)), 1500);
 }
 async function onBest(n, ms) {
-  if (!user) return;
+  if (!user || shareMode()) return;
   try { await upsertUser(user.uid, { ['best_g' + n]: Math.round(ms) }); } catch (e) { console.warn('cloud best', e); }
 }
 async function pullBest() {
@@ -117,7 +118,7 @@ async function sharePuzzle(p) {
   try { const img = await compress(p.image); if (!img) throw new Error('too big');
     const { getDb, getFs } = await import('./firebase-app.js'); const f = await getFs(), db = await getDb();
     const token = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20);
-    const now = Date.now(), doc = { img, grid: p.n || 12, labels: String(p.label || '').slice(0, 110), createdAt: now, expiresAt: now + 7 * DAY, deleteAt: f.Timestamp.fromMillis(now + 7 * DAY) }; // deleteAt：Firestore TTL 自动删除用
+    const now = Date.now(), doc = { img, grid: p.n || 12, labels: (typeof p.label === 'string' ? p.label : (p.label && p.label.txt) || (Array.isArray(p.labs) ? p.labs.map(L => (L && L.txt) || '').filter(Boolean).join(' · ') : '') || '').slice(0, 110), createdAt: now, expiresAt: now + 7 * DAY, deleteAt: f.Timestamp.fromMillis(now + 7 * DAY) }; // deleteAt：Firestore TTL 自动删除用
     window.__lastShareDoc = { ...doc, img: img.length, deleteAt: 'ts' };
     await f.setDoc(f.doc(db, 'shares', token), doc);
     const url = location.origin + location.pathname + '?share=' + token; window.__lastShare = url;
@@ -129,9 +130,10 @@ async function sharePuzzle(p) {
 }
 async function redeemShare() {
   const q = new URLSearchParams(location.search), token = q.get('share'); if (!q.has('trial') && !token) return;
+  if (token) { if (window.pzEnterShareMode) window.pzEnterShareMode(); }
   history.replaceState(null, '', location.pathname); // 链接用一次就从地址栏去掉；旧 ?trial= 链接直接忽略
-  if (!token || !/^[a-z0-9]{8,40}$/.test(token)) return;
-  const gone = () => { window.__shareState = 'expired'; alert(T('分享已过期', 'This shared puzzle has expired', 'Ce puzzle partagé a expiré')); };
+  const gone = () => { window.__shareState = 'expired'; if (window.pzGoShareEnd) window.pzGoShareEnd(); alert(T('分享已过期', 'This shared puzzle has expired', 'Ce puzzle partagé a expiré')); };
+  if (!token || !/^[a-z0-9]{8,40}$/.test(token)) return gone();
   try { const { getDb, getFs } = await import('./firebase-app.js'); const f = await getFs(), db = await getDb();
     const s = await f.getDoc(f.doc(db, 'shares', token)); if (!s.exists()) return gone();
     const d = s.data(); if (!(d.expiresAt > Date.now()) || typeof d.img !== 'string') return gone();
@@ -244,22 +246,22 @@ async function loadWall() {
 fbUI(); wallUI();
 window.addEventListener('pz-done', e => { lastDone = e.detail;
   const g = document.getElementById('endLinks'); if (g && !$('fbOpen')) { const b = document.createElement('button'); b.className = 'lnk'; b.id = 'fbOpen'; g.prepend(b); tap(b, fbOpen); }
-  if ($('fbOpen')) $('fbOpen').textContent = '⭐ ' + T('给个评价', 'Rate this game', 'Donner un avis'); });
+  if ($('fbOpen')) { $('fbOpen').textContent = '⭐ ' + T('给个评价', 'Rate this game', 'Donner un avis'); $('fbOpen').style.display = shareMode() ? 'none' : ''; } });
 window.pzFb = { open: fbOpen, wall: openWall };
 
 if (isFirebaseConfigured()) {
   // V1.14：?guest=1 强制游客入口——退出这台设备上的登录、清表单和自动进入标记，直接以游客进首页（本机拼图和成绩保留）
-  const q0 = new URLSearchParams(location.search); let forcing = q0.get('guest') === '1';
-  if (q0.has('guest')) { q0.delete('guest'); history.replaceState(null, '', location.pathname + (q0.toString() ? '?' + q0 : '')); }
+  const q0 = new URLSearchParams(location.search); let forcing = q0.get('guest') === '1' && !shareMode() && !q0.get('share');
+  if (q0.has('guest') && !q0.get('share')) { q0.delete('guest'); history.replaceState(null, '', location.pathname + (q0.toString() ? '?' + q0 : '')); }
   ui(); redeemShare(); redirectResult();
   if (forcing) (async () => { clearAuthForm(); Object.values(timers).forEach(clearTimeout); timers = {};
     try { const m = await AM(), a = await getAuthInstance(); await m.signOut(a); } catch (e) { console.warn('guest signout', e); }
     try { for (const k of Object.keys(sessionStorage)) if (/firebase|pz_auth|pz_entr/i.test(k)) sessionStorage.removeItem(k); } catch (e) {}
     user = null; forcing = false; window.__guestForced = true; await setOwner(null); sessionStorage.setItem('pz_entry', 'guest'); render(); window.enterHome && window.enterHome(); })();
-  onAuthChange(async u => { if (forcing) return; user = u; await setOwner(u); render(); if (u) { pullBest(); if ($('s-entry').classList.contains('on')) window.enterHome && window.enterHome(); } });
+  onAuthChange(async u => { if (forcing) return; if (shareMode()) { user = u; return; } user = u; await setOwner(u); render(); if (u) { pullBest(); if ($('s-entry').classList.contains('on')) window.enterHome && window.enterHome(); } });
 }
 
-else setOwner(null);
+else { if (!(window.pzIsShareMode && window.pzIsShareMode())) setOwner(null); }
 
 window.PZsharePuzzle = sharePuzzle;
 window.addEventListener('pz-done', () => { const b = $('saveImg'), c = window.pzCur && window.pzCur(); if (b) b.style.display = c && c.sharedExp ? 'none' : ''; });
