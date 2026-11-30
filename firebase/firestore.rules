@@ -48,6 +48,13 @@ service cloud.firestore {
       allow get, list: if isAdmin();
       allow write: if false;
     }
+
+    // V1.19-prod：保存上限配置（config/limits）公开只读，仅管理员可写。本次只改本机规则，不 deploy、不写线上文档。发布时 deploy 规则并用 seed-config-limits.json 写入该文档。请同时确认 shares.deleteAt 的 TTL。
+    match /config/limits {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
     match /shares/{token} {
       allow get: if resource.data.expiresAt > request.time.toMillis() || isAdmin();
       allow list: if isAdmin();
