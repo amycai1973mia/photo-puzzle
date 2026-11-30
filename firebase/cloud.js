@@ -249,11 +249,38 @@ window.addEventListener('pz-done', e => { lastDone = e.detail;
   if ($('fbOpen')) { $('fbOpen').textContent = '⭐ ' + T('给个评价', 'Rate this game', 'Donner un avis'); $('fbOpen').style.display = shareMode() ? 'none' : ''; } });
 window.pzFb = { open: fbOpen, wall: openWall };
 
+
+async function loadLimitsFromServer() {
+  const Q = (typeof window !== 'undefined' && window.QuotaConfig) ? window.QuotaConfig : null;
+  const applyLocal = (src) => {
+    if (!Q) return;
+    const cached = Q.readCachedLimits();
+    Q.applyLimits(cached || Q.DEFAULT_LIMITS, { persist: false, source: cached ? 'cache' : (src || 'defaults') });
+    try { window.__limitsSource = cached ? 'cache' : 'defaults'; } catch (e) {}
+  };
+  try {
+    if (!isFirebaseConfigured()) { applyLocal('defaults'); return; }
+    const { getDb, getFs } = await import('./firebase-app.js');
+    const f = await getFs(), db = await getDb();
+    const s = await f.getDoc(f.doc(db, 'config', 'limits'));
+    if (s.exists()) {
+      const d = s.data() || {};
+      if (Q) Q.applyLimits(Object.assign({}, d, { source: 'server' }), { persist: true, source: 'server' });
+      try { window.__limitsSource = 'server'; } catch (e) {}
+    } else applyLocal('defaults');
+  } catch (e) {
+    console.warn('limits', e);
+    applyLocal('defaults');
+    try { window.__limitsErr = String(e && (e.message || e)); } catch (x) {}
+  }
+}
+window.pzLoadLimits = loadLimitsFromServer;
+
 if (isFirebaseConfigured()) {
   // V1.14：?guest=1 强制游客入口——退出这台设备上的登录、清表单和自动进入标记，直接以游客进首页（本机拼图和成绩保留）
   const q0 = new URLSearchParams(location.search); let forcing = q0.get('guest') === '1' && !shareMode() && !q0.get('share');
   if (q0.has('guest') && !q0.get('share')) { q0.delete('guest'); history.replaceState(null, '', location.pathname + (q0.toString() ? '?' + q0 : '')); }
-  ui(); redeemShare(); redirectResult();
+  ui(); redeemShare(); redirectResult(); loadLimitsFromServer();
   if (forcing) (async () => { clearAuthForm(); Object.values(timers).forEach(clearTimeout); timers = {};
     try { const m = await AM(), a = await getAuthInstance(); await m.signOut(a); } catch (e) { console.warn('guest signout', e); }
     try { for (const k of Object.keys(sessionStorage)) if (/firebase|pz_auth|pz_entr/i.test(k)) sessionStorage.removeItem(k); } catch (e) {}
@@ -261,7 +288,7 @@ if (isFirebaseConfigured()) {
   onAuthChange(async u => { if (forcing) return; if (shareMode()) { user = u; return; } user = u; await setOwner(u); render(); if (u) { pullBest(); if ($('s-entry').classList.contains('on')) window.enterHome && window.enterHome(); } });
 }
 
-else { if (!(window.pzIsShareMode && window.pzIsShareMode())) setOwner(null); }
+else { if (!(window.pzIsShareMode && window.pzIsShareMode())) setOwner(null); loadLimitsFromServer(); }
 
 window.PZsharePuzzle = sharePuzzle;
 window.addEventListener('pz-done', () => { const b = $('saveImg'), c = window.pzCur && window.pzCur(); if (b) b.style.display = c && c.sharedExp ? 'none' : ''; });
