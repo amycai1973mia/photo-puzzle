@@ -18,8 +18,6 @@ const AM = async () => authMods || (authMods = await import('https://www.gstatic
 
 // V1.12：登录表单放在 index.html 的开屏 #s-entry；账号栏放在设置页 #acctSlot
 function ui() {
-  const bar = document.createElement('div'); bar.id = 'acctBar';
-  const slot = $('acctSlot'); slot.innerHTML = ''; slot.appendChild(bar);
   tap($('authGoogle'), google);
   render();
   window.addEventListener('pz-lang', () => setTimeout(render, 0));
@@ -35,14 +33,19 @@ function open() { clearAuthForm(); render(); window.go && window.go('s-entry'); 
 function close() { clearAuthForm(); window.enterHome && window.enterHome(); }
 function msg(t, ok) { const e = $('authMsg'); e.textContent = t; e.className = ok ? 'ok' : ''; }
 function render() {
-  const bar = $('acctBar'); if (!bar) return;
-  if (user) {
-    bar.innerHTML = `<span class="who">☁️ ${T('已登录：', 'Signed in: ', 'Connecté : ')}${(user.displayName || user.email || '').replace(/[<>&]/g, '')}</span><button class="btn small" id="acctOut">${T('退出登录', 'Sign out', 'Se déconnecter')}</button>`;
-    tap($('acctOut'), logout);
+  const name = user ? (user.displayName || user.email || '') : '';
+  if (typeof window.pzPaintAcct === 'function') {
+    window.pzPaintAcct({ loggedIn: !!user, name });
   } else {
-    bar.innerHTML = `<span class="who">👤 ${T('游客模式（进度存在本机）', 'Guest (saved on this device)', 'Invité (enregistré sur cet appareil)')}</span><button class="btn small" id="acctIn">🔑 ${T('登录 / 注册', 'Sign in / Register', 'Connexion / Inscription')}</button>`;
-    tap($('acctIn'), open);
+    const slot = $('acctSlot'); if (!slot) return;
+    if (user) {
+      slot.innerHTML = `<div class="srow"><div class="slabel">${T('已登录', 'Signed in', 'Connecté')}</div><div class="svalue" id="acctName">${name.replace(/[<>&]/g, '')}</div></div><div class="srow logout"><button class="logout-btn" type="button" id="acctOut">${T('退出登录', 'Sign out', 'Se déconnecter')}</button></div>`;
+    } else {
+      slot.innerHTML = `<div class="srow"><div class="slabel">${T('游客模式（进度存在本机）', 'Guest (saved on this device)', 'Invité (enregistré sur cet appareil)')}</div></div><div class="srow logout"><button class="logout-btn" type="button" id="acctIn">${T('登录 / 注册', 'Sign in / Register', 'Connexion / Inscription')}</button></div>`;
+    }
   }
+  if (user) tap($('acctOut'), logout);
+  else tap($('acctIn'), open);
 }
 const ERR = { 'auth/invalid-email': ['邮箱格式不对', 'Invalid email', 'E-mail invalide'], 'auth/invalid-credential': ['邮箱或密码不对', 'Wrong email or password', 'E-mail ou mot de passe incorrect'],
   'auth/wrong-password': ['密码不对', 'Wrong password', 'Mot de passe incorrect'], 'auth/user-not-found': ['这个邮箱还没注册', 'No account for this email', 'Aucun compte pour cet e-mail'],
@@ -92,7 +95,7 @@ async function pullBest() {
     window.dispatchEvent(new Event('pz-cloud-sync'));
   } catch (e) { console.warn('cloud pull', e); }
 }
-window.pzCloud = { onSave, onBest, get user() { return user; }, load: () => user ? loadProgress(user.uid) : Promise.resolve([]) };
+window.pzCloud = { onSave, onBest, get user() { return user; }, load: () => user ? loadProgress(user.uid) : Promise.resolve([]), renderAcct: (u) => { if (u !== undefined) user = u; render(); } };
 
 
 // ---- V1.13：送朋友玩这张（7天）----  shares/{token}: { img, grid, labels, createdAt, expiresAt }
@@ -204,12 +207,11 @@ function wallUI() {
     <div id="wallList" style="display:flex;flex-direction:column;gap:10px;margin:12px 0 40px"></div></div>`;
   document.body.appendChild(s);
   tap($('wallBack'), () => window.go('s-settings')); tap($('wallRe'), loadWall); tap($('askSend'), sendAsk);
-  const st = document.querySelector('#s-settings .setList'); if (st) { const it = document.createElement('div'); it.className = 'setItem';
-    it.innerHTML = '<button class="btn small" id="wallBtn" style="width:100%"></button>'; st.insertBefore(it, $('setAcct')); tap($('wallBtn'), openWall); }
+  if ($('wallBtn') && !$('wallBtn').dataset.bound) { $('wallBtn').dataset.bound = '1'; tap($('wallBtn'), openWall); }
   wallText(); window.addEventListener('pz-lang', () => setTimeout(wallText, 0));
 }
 function wallText() {
-  if ($('wallBtn')) $('wallBtn').textContent = '💬 ' + T('反馈 / 讨论', 'Feedback / Discussion', 'Avis / Discussion');
+  // #wallBtn is the settings row; its label is translated via data-t / applyLang
   $('wallBack').textContent = T('返回', 'Back', 'Retour'); $('wallTitle').textContent = T('反馈 / 讨论', 'Feedback', 'Avis');
   $('askH').textContent = T('有问题或建议？在这里留言', 'Question or idea? Leave a message', 'Une question ? Laissez un message');
   $('askNick').placeholder = T('昵称（可不填，显示为「游客」）', 'Nickname (optional, shows as Guest)', 'Pseudo (facultatif, « Invité »)');

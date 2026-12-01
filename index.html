@@ -37,9 +37,16 @@ input[type=text]{font:inherit;padding:6px 12px;border:4px solid #1E1E1E;border-r
 #s-crop{padding-bottom:10px}#s-crop .row{margin:4px 0}#s-crop .btn{margin:3px}
 .warn{background:#FFF3BF;border:3px solid #E67700;border-radius:16px;padding:8px 16px;margin:6px;display:none;max-width:560px;text-align:center}
 .warn.err{background:#FFE3E3;border-color:#C92A2A}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:4000;align-items:center;justify-content:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(40,28,16,.45);z-index:4000;align-items:center;justify-content:center}
 .modal.on{display:flex}
-.modal .box{background:#fff;border-radius:24px;padding:22px;max-width:min(92vw,620px);max-height:90vh;overflow:auto}
+.modal .box{background:#fff;border:0;border-radius:16px;padding:24px 22px 20px;max-width:min(92vw,620px);max-height:90vh;overflow:auto;box-shadow:0 8px 32px rgba(40,28,16,.18),0 1px 2px rgba(80,50,20,.04)}
+.modal .box h2{color:#2B2B2B;font-weight:700;margin:0 0 8px}
+.modal .box p{color:#6B5444}
+.modal .box .row{gap:12px;margin-top:16px;flex-wrap:nowrap;justify-content:center}
+.modal .box .btn{border:0;box-shadow:none;min-height:48px;min-width:88px;margin:0;padding:10px 22px;border-radius:16px;font-weight:600;background:transparent;color:#8A8178}
+.modal .box .btn.primary{background:#E8590C;color:#fff;border:0}
+#clearBox .box,#delBox .box{max-width:min(88vw,360px);text-align:center}
+#clearBox .btn.primary,#delBox .btn.primary{background:#D64545;color:#fff}
 /* 拼图页 */
 #s-play{padding:6px 6px 6px;height:100%;min-height:0}
 #s-play .top{margin:0 0 6px}
@@ -236,6 +243,54 @@ body.orient-port #s-play .top{gap:3px}body.orient-port #s-play .top .btn.small{m
 .setItem .lb{font-weight:700}
 .setItem .btn{margin:0}
 #acctBar{display:flex;flex-direction:column;gap:6px;align-items:stretch;width:100%}#acctBar .who{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== V1.22-prod settings redesign ===== */
+#s-settings{background:#FDF6EC;color:#2B2B2B;padding:0 16px 24px;align-items:stretch;overflow-y:auto;font-size:17px}
+#s-settings .setHead{height:56px;display:flex;align-items:center;position:relative;flex:none;margin:4px 0 8px;width:100%;max-width:520px;align-self:center}
+#s-settings .setTitle{position:absolute;left:0;right:0;text-align:center;font-size:20px;font-weight:700;line-height:28px;color:#2B2B2B;pointer-events:none;margin:0;flex:none;white-space:nowrap}
+#s-settings .back-pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px 0 10px;background:#fff;border:0;border-radius:99px;box-shadow:0 2px 6px rgba(80,46,16,.12);color:#2B2B2B;font:inherit;font-size:15px;font-weight:500;line-height:1;cursor:pointer;min-height:0;min-width:0}
+#s-settings .setList{width:100%;max-width:520px;align-self:center;display:flex;flex-direction:column;gap:0}
+#s-settings .setSec-label{font-size:13px;font-weight:500;line-height:18px;color:#8A8178;padding:16px 4px 8px 16px;letter-spacing:.02em}
+#s-settings .setSec:first-of-type .setSec-label{padding-top:8px}
+#s-settings .setCard{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 8px rgba(80,50,20,.08),0 1px 2px rgba(80,50,20,.04);overflow:hidden;padding:0;display:block;align-items:stretch}
+#s-settings .srow{height:56px;min-height:56px;display:flex;align-items:center;padding:0 16px;gap:12px;position:relative;flex-wrap:nowrap;justify-content:flex-start;width:auto;margin:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:default}
+#s-settings .srow + .srow::before{content:"";position:absolute;left:60px;right:0;top:0;height:1px;background:#EDE6DB}
+#s-settings .srow[role="button"],#s-settings .srow[role="switch"]{cursor:pointer}
+#s-settings .sico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+#s-settings .sico.peach{background:#FFE2D1}#s-settings .sico.mint{background:#D5F5E3}#s-settings .sico.lilac{background:#E7DEFF}#s-settings .sico.lemon{background:#FFF3BF}#s-settings .sico.sky{background:#DDF1FF}#s-settings .sico.pink{background:#FFD9E6}#s-settings .sico.cream{background:#F3E6D2}
+#s-settings .slabel{flex:1;font-size:17px;font-weight:500;line-height:24px;color:#2B2B2B;min-width:0}
+#s-settings .svalue{display:flex;align-items:center;gap:4px;flex:none;font-size:15px;font-weight:400;line-height:20px;color:#8A8178;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#s-settings .stoggle{width:51px;height:31px;border-radius:99px;background:#E8641B;position:relative;flex:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.12);cursor:pointer;transition:background .2s}
+#s-settings .stoggle::after{content:"";position:absolute;top:3px;left:23px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:left .2s}
+#s-settings .stoggle.off,#s-settings .stoggle[aria-checked="false"]{background:#E4DDD4}
+#s-settings .stoggle.off::after,#s-settings .stoggle[aria-checked="false"]::after{left:3px}
+#s-settings .srow.logout{justify-content:center}
+#s-settings .srow.logout::before{left:16px}
+#s-settings .logout-btn{font:inherit;font-size:17px;font-weight:500;line-height:24px;color:#E8641B;background:none;border:0;text-align:center;cursor:pointer;min-height:44px;padding:8px 12px}
+#s-settings .clear-data{display:block;text-align:center;font:inherit;font-size:13px;font-weight:500;line-height:18px;color:#D64545;padding:28px 8px 8px;text-decoration:none;background:none;border:0;cursor:pointer;width:100%;max-width:520px;align-self:center}
+#setDim{display:none;position:fixed;inset:0;background:rgba(40,28,16,.45);z-index:3600}
+#setDim.on{display:block}
+.setSheet{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;z-index:3601;box-shadow:0 -8px 32px rgba(40,28,16,.18);padding:8px 0 12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.setSheet.on{display:block}
+.setSheet .sheet-handle{width:36px;height:4px;border-radius:99px;background:#D9D1C7;margin:4px auto 8px}
+.setSheet .sheet-title{text-align:center;font-size:18px;font-weight:700;line-height:26px;color:#2B2B2B;padding:8px 20px 12px;margin:0}
+.setSheet .sheet-row{height:56px;display:flex;align-items:center;padding:0 24px;font:inherit;font-size:17px;font-weight:500;color:#2B2B2B;background:none;border:0;width:100%;text-align:left;cursor:pointer;position:relative;gap:12px}
+.setSheet .sheet-row .opt{flex:1}
+.setSheet .sheet-row.selected .opt{font-weight:700}
+.setSheet .sheet-row + .sheet-row::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:#EDE6DB}
+.setSheet .sheet-row .check{flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.setSheet .sheet-row .check svg{visibility:hidden}
+.setSheet .sheet-row.selected .check svg{visibility:visible}
+@media (orientation:landscape) and (max-height:600px){
+  #s-settings{padding:0 12px 12px}
+  #s-settings .setHead{margin:2px 0 4px;height:44px;max-width:none;width:100%}
+  #s-settings .setList{max-width:none;width:100%;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 16px}
+  #s-settings .setSec{flex:1 1 280px;min-width:260px}
+  #s-settings .setSec-label{padding-top:4px;padding-bottom:6px}
+  #s-settings .clear-data{padding-top:12px;max-width:none}
+  .setSheet{max-height:85vh;overflow:auto}
+}
+
 #endGrid .btn.full{grid-column:1/3}
 #endLinks{display:flex;gap:18px;justify-content:center;margin-top:6px}
 #endLinks .lnk{font-size:.85em;min-height:44px}
@@ -287,14 +342,51 @@ body.orient-land #s-share-end{padding:12px 16px}
 </section>
 
 <section class="screen" id="s-settings">
-  <div class="top"><button class="btn small" data-back="s-home" data-t="back"></button><h2 data-t="settings"></h2><span style="width:56px"></span></div>
+  <div class="setHead">
+    <button class="back-pill" type="button" data-back="s-home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.2 3.2L4.6 8l5.6 4.8" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="backShort">返回</span></button>
+    <h2 class="setTitle" data-t="settings">设置</h2>
+  </div>
   <div class="setList">
-    <div class="setItem"><span class="lb" data-t="setLang"></span><div class="langChips"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
-    <div class="setItem"><span class="lb" data-t="setSound"></span><div class="row" style="gap:8px"><button class="btn small" id="musicBtn">🎵</button><button class="btn small" id="voiceBtn">🔊</button></div></div>
-    <div class="setItem" id="orientRow"><span class="lb" data-t="setOrient"></span><div class="row" style="gap:8px"><button class="btn small orientBtn" data-orient="portrait" data-t="orientPort"></button><button class="btn small orientBtn" data-orient="landscape" data-t="orientLand"></button><button class="btn small orientBtn" data-orient="auto" data-t="orientAuto"></button></div></div>
-    <div class="setItem" style="flex-direction:column;align-items:stretch"><button class="btn small tog" id="togThumb"></button><button class="btn small tog" id="togHint"></button></div>
-    <div class="setItem" id="setAcct"><span class="lb" data-t="setAcct"></span><div id="acctSlot" style="width:100%"><span class="who" id="acctLocal"></span></div></div>
-    <div class="setItem"><button class="btn small" id="clearBtn" data-t="clearData"></button><button class="btn small" id="exitBtn" data-t="exit"></button></div>
+    <div class="setSec">
+      <div class="setSec-label" data-t="setSoundSec">声音与显示</div>
+      <div class="setCard">
+        <div class="srow"><div class="sico peach"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6.2l10-2.2V16" stroke="#E07A3D" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.6" fill="#E07A3D"/><circle cx="17" cy="16" r="2.6" fill="#E07A3D"/></svg></div><div class="slabel" data-t="setMusic">音乐</div><div class="stoggle" id="musicBtn" role="switch" aria-checked="true"></div></div>
+        <div class="srow"><div class="sico mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.4L12 5.2v13.6l-4.6-4.3H4z" fill="#3B8A6A" stroke="#3B8A6A" stroke-width="1.4" stroke-linejoin="round"/><path d="M15.6 9.2a3.8 3.8 0 0 1 0 5.6M18.2 6.8a7.2 7.2 0 0 1 0 10.4" stroke="#3B8A6A" stroke-width="2" stroke-linecap="round"/></svg></div><div class="slabel" data-t="setVoice">语音</div><div class="stoggle off" id="voiceBtn" role="switch" aria-checked="false"></div></div>
+        <div class="srow"><div class="sico lilac"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.4" stroke="#7B61D9" stroke-width="2"/><circle cx="9" cy="10" r="1.7" fill="#7B61D9"/><path d="M3.8 15.8l5.2-4.6 3.4 3 2.6-2.4 5.5 5.2" stroke="#7B61D9" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="slabel" data-t="setThumb">原图小图</div><div class="stoggle" id="togThumb" role="switch" aria-checked="true"></div></div>
+        <div class="srow"><div class="sico lemon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2A6 6 0 0 0 8.6 14.2V16.5h6.8v-2.3A6 6 0 0 0 12 3.2z" stroke="#C49212" stroke-width="2" stroke-linejoin="round"/><path d="M10 18.6h4M10.6 20.6h2.8" stroke="#C49212" stroke-width="2" stroke-linecap="round"/><path d="M10.4 16.5h3.2" stroke="#C49212" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="slabel" data-t="setHint">提示按钮</div><div class="stoggle" id="togHint" role="switch" aria-checked="true"></div></div>
+      </div>
+    </div>
+    <div class="setSec">
+      <div class="setSec-label" data-t="setGeneral">通用</div>
+      <div class="setCard">
+        <div class="srow" id="langRow" role="button"><div class="sico sky"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="#2F7FBF" stroke-width="2"/><path d="M3.6 12h16.8M12 3.6c2.5 2.7 2.5 14.1 0 16.8M12 3.6c-2.5 2.7-2.5 14.1 0 16.8" stroke="#2F7FBF" stroke-width="1.8"/></svg></div><div class="slabel" data-t="setLang">语言</div><div class="svalue"><span id="langVal">中文</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L11 8l-5 4.5" stroke="#8A8178" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="srow" id="orientRow" role="button"><div class="sico mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(-30 12 12)"><rect x="7" y="3.2" width="10" height="17.6" rx="1.9" stroke="#3B8A6A" stroke-width="2"/><path d="M10.2 17.8h3.6" stroke="#3B8A6A" stroke-width="1.6" stroke-linecap="round"/></g></svg></div><div class="slabel" data-t="setOrient">屏幕方向</div><div class="svalue"><span id="orientVal">竖屏</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L11 8l-5 4.5" stroke="#8A8178" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="srow" id="wallBtn" role="button"><div class="sico pink"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5h14c1.1 0 2 .9 2 2v7.5c0 1.1-.9 2-2 2H9.2L5 20.6V17H5c-1.1 0-2-.9-2-2V7.5c0-1.1.9-2 2-2z" stroke="#C44F78" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="slabel" data-t="setFeedback">反馈 / 讨论</div><div class="svalue"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L11 8l-5 4.5" stroke="#8A8178" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+    </div>
+    <div class="setSec" id="setAcct">
+      <div class="setSec-label" data-t="setAcct">账号</div>
+      <div class="setCard" id="acctSlot"><span class="who" id="acctLocal" hidden></span>
+        <div class="srow"><div class="sico peach"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.2" r="3.3" stroke="#C46A3B" stroke-width="2"/><path d="M5.2 19.6c.7-3.8 3.2-5.8 6.8-5.8s6.1 2 6.8 5.8" stroke="#C46A3B" stroke-width="2" stroke-linecap="round"/></svg></div><div class="slabel" data-t="guestMode">游客模式（进度存在本机）</div></div>
+        <div class="srow logout"><button class="logout-btn" type="button" id="acctIn" data-t="acctIn">登录 / 注册</button></div>
+      </div>
+    </div>
+  </div>
+  <button class="clear-data" type="button" id="clearBtn" data-t="clearData">清除本机数据</button>
+  <div id="setDim"></div>
+  <div class="setSheet" id="sheetLang" role="dialog" aria-label="语言">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" data-t="setLang">语言</div>
+    <button type="button" class="sheet-row selected" data-lang="zh"><span class="opt" data-t="langZh">中文</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <button type="button" class="sheet-row" data-lang="en"><span class="opt" data-t="langEn">EN</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <button type="button" class="sheet-row" data-lang="fr"><span class="opt" data-t="langFr">FR</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+  </div>
+  <div class="setSheet" id="sheetOrient" role="dialog" aria-label="屏幕方向">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" data-t="setOrient">屏幕方向</div>
+    <button type="button" class="sheet-row orientBtn selected" data-orient="portrait"><span class="opt" data-t="orientPort">竖屏</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <button type="button" class="sheet-row orientBtn" data-orient="landscape"><span class="opt" data-t="orientLand">横屏</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    <button type="button" class="sheet-row orientBtn" data-orient="auto"><span class="opt" data-t="orientAuto">自动</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   </div>
 </section>
 
@@ -436,7 +528,8 @@ async function applyOrient(){const pref=orientPref();const phys=innerWidth>inner
  document.querySelectorAll('.orientBtn').forEach(b=>b.classList.toggle('sel',b.dataset.orient===pref));
  try{const o=screen.orientation||screen.mozOrientation||null;if(o&&o.lock){if(pref==='auto'){if(o.unlock)o.unlock()}else{await o.lock(pref==='landscape'?'landscape':'portrait')}}}catch(e){}
  if(typeof layout==='function'&&$('s-play')&&$('s-play').classList.contains('on'))requestAnimationFrame(layout);
- if(typeof fitCrop==='function'&&$('s-crop')&&$('s-crop').classList.contains('on'))fitCrop()}
+ if(typeof fitCrop==='function'&&$('s-crop')&&$('s-crop').classList.contains('on'))fitCrop();
+ if(typeof syncSettingsUi==='function')syncSettingsUi()}
 window.pzApplyOrient=applyOrient;
 window.pzOrientPref=orientPref;
 // ================= 文本（中文 / English）=================
@@ -457,12 +550,15 @@ const TXT={zh:{lvNames:['最易','简单','普通','较难','最难'],fPortrait:
 Object.assign(TXT.zh,{shareExpired:'分享已过期',tagline:'珍藏回忆，拼出爱',google:'用 Google 继续',gNote:'不用另设密码，用你的 Google 账号登录',guest:'游客玩',settings:'设置',setLang:'🌐 语言',setSound:'🎵 音乐 / 🔊 语音',setOrient:'📱 屏幕方向',orientAuto:'自动',orientPort:'竖屏',orientLand:'横屏',dirH:'横排',dirV:'竖排',shareFriend:'朋友送的',shareEndTitle:'就玩到这里',shareEndTip:'这是朋友送来的一张拼图，玩完可以关掉这个页面。',shareGetApp:'想做自己的家庭照片拼图？请另外打开「家庭照片拼图」应用。本页不会进入任何人的账号。',shareClose:'结束',setAcct:'👤 账号',clearData:'🗑️ 清除本机数据',clearQ:'要清除这台设备上的全部拼图和成绩吗？',clearTip:'照片和进度会删掉，不能恢复。',clearYes:'清除',exit:'🚪 退出游戏',saveImg:'🎁 送朋友玩这张（7天）',shareOne:'🎁 送朋友',quotaGuestTitle:'请先登录或注册',quotaGuestBody:l=>`游客最多保存 ${l} 张拼图。要再保存，请先登录或注册。`,quotaFreeTitle:'免费版保存提示',quotaFreeBody:'免费版最多保留十张，超出部分需要按月订阅。',quotaBlockTitle:l=>`已达到保存上限（${l} 张）`,quotaBlockBody:l=>`目前最多可以保存 ${l} 张拼图。删掉一个旧的就能再保存新的。`,quotaPriceBase:(p,n)=>`基础订阅 ${p}，可保存 ${n} 张。`,quotaPriceHigh:(p,n)=>`高档 ${n} 张：${p}`,quotaPriceOver:p=>`超过 300 张约 ${p}`,quotaContinue:'继续保存',quotaDelThenSave:'先删除旧拼图再保存',quotaLater:'以后再说',quotaDel:'🗑️ 去删除旧拼图',quotaCancel:'取消',quotaLine:(n,l,k)=>`已保存 ${n} / ${l} 个拼图（${k}）`,quotaOverFree:(n,l)=>`已保存 ${n} 张（免费版提示上限 ${l} 张）`,tierGuest:'游客',tierFree:'免费账号',tierPaid:'付费账号'});
 Object.assign(TXT.en,{saveImg:'🎁 Share this puzzle (7 days)',shareOne:'🎁 Share',shareExpired:'This shared puzzle has expired',tagline:'Treasure memories, piece together love',google:'Continue with Google',gNote:'No new password — sign in with your Google account',guest:'Play as guest',settings:'Settings',setLang:'🌐 Language',setSound:'🎵 Music / 🔊 Voice',setOrient:'📱 Screen',orientAuto:'Auto',orientPort:'Portrait',orientLand:'Landscape',dirH:'Horizontal',dirV:'Vertical',shareFriend:'From a friend',shareEndTitle:'That’s all for this puzzle',shareEndTip:'This is a puzzle a friend sent you. You can close this page when you finish.',shareGetApp:'Want to make your own Family Photo Puzzle? Open the app in a new page. This page will not sign you into anyone’s account.',shareClose:'Done',setAcct:'👤 Account',clearData:'🗑️ Clear data on this device',clearQ:'Delete all puzzles and scores on this device?',clearTip:'Photos and progress will be deleted for good.',clearYes:'Clear',exit:'🚪 Exit game',quotaGuestTitle:'Please sign in or register',quotaGuestBody:l=>`Guests can keep up to ${l} puzzles. Sign in or register to save more.`,quotaFreeTitle:'Free plan reminder',quotaFreeBody:'The free plan keeps up to ten puzzles. Beyond that, a monthly subscription is needed.',quotaBlockTitle:l=>`Save limit reached (${l})`,quotaBlockBody:l=>`You can keep up to ${l} puzzles right now. Delete an old one to save a new one.`,quotaPriceBase:(p,n)=>`Base plan ${p} — keep up to ${n} puzzles.`,quotaPriceHigh:(p,n)=>`Higher plan ${n} puzzles: ${p}`,quotaPriceOver:p=>`Beyond 300 puzzles about ${p}`,quotaContinue:'Save anyway',quotaDelThenSave:'Delete an old one, then save',quotaLater:'Maybe later',quotaDel:'🗑️ Delete an old puzzle',quotaCancel:'Cancel',quotaLine:(n,l,k)=>`${n} / ${l} puzzles saved (${k})`,quotaOverFree:(n,l)=>`${n} saved (free plan reminder at ${l})`,tierGuest:'guest',tierFree:'free account',tierPaid:'paid account'});
 Object.assign(TXT.fr,{saveImg:'🎁 Offrir ce puzzle (7 jours)',shareOne:'🎁 Offrir',shareExpired:'Ce puzzle partagé a expiré',tagline:'Chérir les souvenirs, assembler l’amour',google:'Continuer avec Google',gNote:'Pas de nouveau mot de passe — connectez-vous avec Google',guest:'Jouer en invité',settings:'Réglages',setLang:'🌐 Langue',setSound:'🎵 Musique / 🔊 Voix',setOrient:'📱 Écran',orientAuto:'Auto',orientPort:'Portrait',orientLand:'Paysage',dirH:'Horizontal',dirV:'Vertical',shareFriend:'Offert par un ami',shareEndTitle:'C’est tout pour ce puzzle',shareEndTip:'C’est un puzzle envoyé par un ami. Vous pouvez fermer cette page ensuite.',shareGetApp:'Envie de créer vos propres puzzles ? Ouvrez Family Photo Puzzle dans une nouvelle page. Cette page ne connecte aucun compte.',shareClose:'Terminer',setAcct:'👤 Compte',clearData:'🗑️ Effacer les données',clearQ:'Effacer tous les puzzles et scores de cet appareil ?',clearTip:'Les photos et la progression seront supprimées.',clearYes:'Effacer',quotaGuestTitle:'Veuillez vous connecter ou créer un compte',quotaGuestBody:l=>`Les invités peuvent garder ${l} puzzles. Connectez-vous ou créez un compte pour en enregistrer plus.`,quotaFreeTitle:'Rappel de l’offre gratuite',quotaFreeBody:'L’offre gratuite garde jusqu’à dix puzzles. Au-delà, un abonnement mensuel est nécessaire.',quotaBlockTitle:l=>`Limite atteinte (${l})`,quotaBlockBody:l=>`Vous pouvez garder ${l} puzzles pour le moment. Supprimez-en un ancien pour en enregistrer un nouveau.`,quotaPriceBase:(p,n)=>`Offre de base ${p} — jusqu’à ${n} puzzles.`,quotaPriceHigh:(p,n)=>`Offre supérieure ${n} puzzles : ${p}`,quotaPriceOver:p=>`Au-delà de 300 puzzles, environ ${p}`,quotaContinue:'Enregistrer quand même',quotaDelThenSave:'Supprimer un ancien, puis enregistrer',quotaLater:'Plus tard',quotaDel:'🗑️ Supprimer un ancien puzzle',quotaCancel:'Annuler',quotaLine:(n,l,k)=>`${n} / ${l} puzzles enregistrés (${k})`,quotaOverFree:(n,l)=>`${n} enregistrés (rappel de l’offre gratuite à ${l})`,tierGuest:'invité',tierFree:'compte gratuit',tierPaid:'compte payant'});
+Object.assign(TXT.zh,{setSoundSec:'声音与显示',setGeneral:'通用',setMusic:'音乐',setVoice:'语音',setThumb:'原图小图',setHint:'提示按钮',setLang:'语言',setOrient:'屏幕方向',setAcct:'账号',setFeedback:'反馈 / 讨论',signedIn:'已登录',signOut:'退出登录',clearData:'清除本机数据',guestMode:'游客模式（进度存在本机）',acctIn:'登录 / 注册',backShort:'返回',langZh:'中文',langEn:'EN',langFr:'FR'});
+Object.assign(TXT.en,{setSoundSec:'Sound & display',setGeneral:'General',setMusic:'Music',setVoice:'Voice',setThumb:'Photo thumbnail',setHint:'Hint button',setLang:'Language',setOrient:'Orientation',setAcct:'Account',setFeedback:'Feedback / Discussion',signedIn:'Signed in',signOut:'Sign out',clearData:'Clear data on this device',guestMode:'Guest (saved on this device)',acctIn:'Sign in / Register',backShort:'Back',langZh:'中文',langEn:'EN',langFr:'FR'});
+Object.assign(TXT.fr,{setSoundSec:'Son et affichage',setGeneral:'Général',setMusic:'Musique',setVoice:'Voix',setThumb:'Miniature',setHint:'Bouton d’aide',setLang:'Langue',setOrient:'Orientation',setAcct:'Compte',setFeedback:'Avis / Discussion',signedIn:'Connecté',signOut:'Se déconnecter',clearData:'Effacer les données',guestMode:'Invité (enregistré sur cet appareil)',acctIn:'Connexion / Inscription',backShort:'Retour',langZh:'中文',langEn:'EN',langFr:'FR'});
 let LANG=localStorage.getItem('pz_lang');if(!TXT[LANG])LANG='zh'; // V1.12 默认简体中文
 const t=k=>TXT[LANG][k],V=k=>TXT[LANG].v[k];
 function applyLang(){document.documentElement.lang={zh:'zh-CN',en:'en',fr:'fr'}[LANG];document.title=t('title').replace('🧩 ','');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
  document.querySelectorAll('.langChips button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===LANG));try{window.dispatchEvent(new Event('pz-lang'))}catch(e){}if(S.labs[0]&&!S.labs[0].edited)S.labs[0].txt=t('labelDefault')(new Date());if(typeof renderLabs==='function')renderLabs();
- if($('s-play').classList.contains('on')){upd();buildQ()}if($('s-pieces').classList.contains('on'))buildChoices();buildHomeDiff();setToggles();renderList();if($('tut').classList.contains('on'))tutShow(tutI);try{document.querySelectorAll('.orientBtn').forEach(b=>b.classList.toggle('sel',b.dataset.orient===orientPref()))}catch(e){}if(isShareMode())syncSharePlayUi&&syncSharePlayUi()}
+ if($('s-play').classList.contains('on')){upd();buildQ()}if($('s-pieces').classList.contains('on'))buildChoices();buildHomeDiff();setToggles();syncSettingsUi();renderList();if($('tut').classList.contains('on'))tutShow(tutI);try{document.querySelectorAll('.orientBtn').forEach(b=>b.classList.toggle('sel',b.dataset.orient===orientPref()))}catch(e){}if(isShareMode())syncSharePlayUi&&syncSharePlayUi()}
 // ================= 语音 + 提示音 =================
 if(localStorage.getItem('pz_voice_reset')!=='v1.2'){localStorage.setItem('pz_voice','off');localStorage.setItem('pz_voice_reset','v1.2')} // V1.2：语音默认关闭（旧设置重置一次）
 let voiceOn=localStorage.getItem('pz_voice')==='on',vT;
@@ -485,7 +581,7 @@ function startMusic(){const a=ac();if(!a||music)return;const out=a.createGain();
    step++;next+=beat}}
  tick();music={iv:setInterval(tick,300),out,a}}
 function stopMusic(){if(!music)return;const m=music;music=null;m.out.gain.linearRampToValueAtTime(0,m.a.currentTime+.6);setTimeout(()=>{clearInterval(m.iv);m.out.disconnect()},700)}
-function setMusicBtns(){['musicBtn'].forEach(id=>{$(id).textContent=musicOn?'🎵':'🔇';$(id).setAttribute('aria-label',musicOn?'music on':'music off')})}
+function setSwitch(id,on){const el=$(id);if(!el)return;el.classList.toggle('off',!on);el.setAttribute('aria-checked',on?'true':'false')}function setMusicBtns(){setSwitch('musicBtn',musicOn);const el=$('musicBtn');if(el)el.setAttribute('aria-label',musicOn?'music on':'music off')}
 function toggleMusic(){musicOn=!musicOn;localStorage.setItem('pz_music',musicOn?'on':'off');setMusicBtns();musicOn?startMusic():stopMusic()}
 addEventListener('pointerdown',()=>{if(exited)return;ac();if(musicOn&&!music)startMusic()},{capture:true});
 // ================= 点击：用 pointerup 处理，避免拖动后第一下点击被吞 =================
@@ -497,7 +593,7 @@ function go(id,v){if(isShareMode()&&id!=='s-play'&&id!=='s-share-end')id='s-shar
 document.querySelectorAll('[data-back]').forEach(b=>onTap(b,()=>go(b.dataset.back)));
 document.querySelectorAll('.langChips button').forEach(b=>onTap(b,()=>{LANG=b.dataset.lang;localStorage.setItem('pz_lang',LANG);applyLang()}));
 onTap($('musicBtn'),toggleMusic);
-onTap($('voiceBtn'),()=>{voiceOn=!voiceOn;localStorage.setItem('pz_voice',voiceOn?'on':'off');$('voiceBtn').textContent=voiceOn?'🔊':'🔈';say(voiceOn?'🔊':'🔈')});$('voiceBtn').textContent=voiceOn?'🔊':'🔈';
+onTap($('voiceBtn'),()=>{voiceOn=!voiceOn;localStorage.setItem('pz_voice',voiceOn?'on':'off');setSwitch('voiceBtn',voiceOn);say(voiceOn?'🔊':'🔈')});setSwitch('voiceBtn',voiceOn);
 
 // ===== V1.19-prod / V1.22 保存上限：游客满 3 张拦截；注册超过 10 张只提醒不拦截；硬上限等服务器开关打开才生效 =====
 function isOwnPz(p){return p&&!String(p.id||'').startsWith('sh_')&&!p.sharedExp}
@@ -676,8 +772,20 @@ function gridFor(N,aspect){const [a,b]=GRID[N]||[3,4];return aspect>=1?{cols:b,r
 function buildHomeDiff(){const box=$('homeDiff');if(!box)return;box.innerHTML='';const cur=getN();const mk=(n,cls,par)=>{const b=document.createElement('button');b.className='btn '+cls+(n===cur?' sel':'');b.dataset.hn=n;b.innerHTML=`${levelName(n)} ${gridTxt(n)}<small>${n} ${t('pieces')}</small>`;onTap(b,()=>{setHomeN(n);S.n=n;buildHomeDiff()});par.appendChild(b)};
  const r1=document.createElement('div');r1.className='row';[6,12,20].forEach(n=>mk(n,'diff',r1));const r2=document.createElement('div');r2.className='row more';[30,48].forEach(n=>mk(n,'diff small',r2));box.append(r1,r2)}
 let showThumb=localStorage.getItem('pz_thumb')!=='off',showHint=localStorage.getItem('pz_hint')!=='off';
-function setToggles(){$('togThumb').textContent=showThumb?t('thumbOn'):t('thumbOff');$('togThumb').classList.toggle('off',!showThumb);$('togHint').textContent=showHint?t('hintOn'):t('hintOff');$('togHint').classList.toggle('off',!showHint);
+function setToggles(){setSwitch('togThumb',showThumb);setSwitch('togHint',showHint);
  $('thumb').style.display=showThumb?'':'none';$('hintBtn').style.display=showHint?'':'none'}
+function syncSettingsUi(){const lv=$('langVal');if(lv)lv.textContent=({zh:'中文',en:'EN',fr:'FR'}[LANG]||'中文');const ov=$('orientVal');if(ov)ov.textContent=t({portrait:'orientPort',landscape:'orientLand',auto:'orientAuto'}[orientPref()]||'orientPort');
+ document.querySelectorAll('#sheetLang .sheet-row').forEach(r=>r.classList.toggle('selected',r.dataset.lang===LANG));
+ document.querySelectorAll('#sheetOrient .sheet-row').forEach(r=>r.classList.toggle('selected',r.dataset.orient===orientPref()));
+ setToggles();setMusicBtns();setSwitch('voiceBtn',voiceOn)}
+function openSheet(which){const dim=$('setDim'),lang=$('sheetLang'),ori=$('sheetOrient');if(dim)dim.classList.add('on');if(lang)lang.classList.toggle('on',which==='lang');if(ori)ori.classList.toggle('on',which==='orient');syncSettingsUi()}
+function closeSheet(){const dim=$('setDim');if(dim)dim.classList.remove('on');['sheetLang','sheetOrient'].forEach(id=>{const e=$(id);if(e)e.classList.remove('on')})}
+function paintAcct(info){const slot=$('acctSlot');if(!slot)return;const name=String((info&&info.name)||'').replace(/[<>&]/g,'');
+ const ico='<div class="sico peach"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.2" r="3.3" stroke="#C46A3B" stroke-width="2"/><path d="M5.2 19.6c.7-3.8 3.2-5.8 6.8-5.8s6.1 2 6.8 5.8" stroke="#C46A3B" stroke-width="2" stroke-linecap="round"/></svg></div>';
+ if(info&&info.loggedIn){slot.innerHTML='<span class="who" id="acctLocal" hidden></span><div class="srow">'+ico+'<div class="slabel" data-t="signedIn">'+t('signedIn')+'</div><div class="svalue" id="acctName">'+name+'</div></div><div class="srow logout"><button class="logout-btn" type="button" id="acctOut">'+t('signOut')+'</button></div>'}
+ else{slot.innerHTML='<span class="who" id="acctLocal" hidden></span><div class="srow">'+ico+'<div class="slabel" data-t="guestMode">'+t('guestMode')+'</div></div><div class="srow logout"><button class="logout-btn" type="button" id="acctIn">'+t('acctIn')+'</button></div>';if($('acctIn'))onTap($('acctIn'),()=>{try{sessionStorage.removeItem('pz_entered')}catch(e){}go('s-entry')})}
+}
+window.pzPaintAcct=paintAcct;
 onTap($('togThumb'),()=>{showThumb=!showThumb;localStorage.setItem('pz_thumb',showThumb?'on':'off');setToggles()});
 onTap($('togHint'),()=>{showHint=!showHint;localStorage.setItem('pz_hint',showHint?'on':'off');setToggles()});
 function buildChoices(){const box=$('pieceChoices');box.innerHTML='';LV.forEach(n=>{const b=document.createElement('button');b.className='btn diff'+(n===S.n?' sel':'');b.dataset.n=n;b.innerHTML=`${levelName(n)} ${gridTxt(n)}<small>${n} ${t('pieces')}</small>`;onTap(b,()=>{S.n=n;setHomeN(n);box.querySelectorAll('.btn').forEach(x=>x.classList.toggle('sel',x===b))});box.appendChild(b)})}
@@ -826,18 +934,22 @@ function pauseAudio(){try{speechSynthesis.cancel()}catch(e){}if(AC&&AC.state==='
 function resumeAudio(){if(exited||document.hidden)return;if(musicOn&&AC){AC.resume();if(!music)startMusic()}}
 document.addEventListener('visibilitychange',()=>document.hidden?pauseAudio():resumeAudio());
 addEventListener('pagehide',pauseAudio);addEventListener('blur',pauseAudio);addEventListener('focus',resumeAudio);addEventListener('pageshow',resumeAudio);
-onTap($('exitBtn'),()=>{try{if(CUR&&$('s-play').classList.contains('on'))persist()}catch(e){}exited=true;pauseAudio();if(music){const m=music;music=null;clearInterval(m.iv);try{m.out.disconnect()}catch(e){}}
+if($('exitBtn'))onTap($('exitBtn'),()=>{try{if(CUR&&$('s-play').classList.contains('on'))persist()}catch(e){}exited=true;pauseAudio();if(music){const m=music;music=null;clearInterval(m.iv);try{m.out.disconnect()}catch(e){}}
  go('s-bye');try{window.close()}catch(e){}});
 onTap($('byeBack'),()=>{exited=false;go('s-home');resumeAudio()});
 // ===== V1.12 开屏 / 设置 =====
 function enterHome(){if(isShareMode()){if($('s-play')&&$('s-play').classList.contains('on'))return;goShareEnd();return}sessionStorage.setItem('pz_entered','1');go('s-home');if(!localStorage.getItem('pz_tut'))tutOpen()}
 window.enterHome=enterHome;
 onTap($('entryGuest'),()=>{sessionStorage.setItem('pz_entry','guest');enterHome()});
-onTap($('setBtn'),()=>go('s-settings'));
+onTap($('setBtn'),()=>{syncSettingsUi();go('s-settings')});
 onTap($('clearBtn'),()=>$('clearBox').classList.add('on'));onTap($('clearNo'),()=>$('clearBox').classList.remove('on'));
+onTap($('langRow'),()=>openSheet('lang'));onTap($('orientRow'),()=>openSheet('orient'));
+onTap($('setDim'),closeSheet);onTap($('wallBtn'),()=>{if(window.pzFb&&window.pzFb.wall)window.pzFb.wall()});
+document.querySelectorAll('#sheetLang .sheet-row').forEach(b=>onTap(b,()=>{LANG=b.dataset.lang;localStorage.setItem('pz_lang',LANG);applyLang();closeSheet()}));
+if($('acctIn'))onTap($('acctIn'),()=>{try{sessionStorage.removeItem('pz_entered')}catch(e){}go('s-entry')});
 onTap($('clearYes'),async()=>{const all=await dbAll();for(const p of all)await dbDel(p.id);Object.keys(localStorage).filter(k=>/^pz_(tut|trial)/.test(k)||k.startsWith(ownerKey('best_g'))||k.startsWith(ownerKey('best_s'))).forEach(k=>localStorage.removeItem(k));CUR=null;$('clearBox').classList.remove('on');renderList();go('s-home')});
 setMusicBtns();applyLang();
-document.querySelectorAll('.orientBtn').forEach(b=>onTap(b,()=>{localStorage.setItem('pz_orient',b.dataset.orient);applyOrient()}));
+document.querySelectorAll('.orientBtn').forEach(b=>onTap(b,()=>{localStorage.setItem('pz_orient',b.dataset.orient);applyOrient();syncSettingsUi();closeSheet()}));
 applyOrient();
 if(!isShareMode()&&sessionStorage.getItem('pz_entered'))enterHome(); // 本次已进过 → 刷新不再回开屏（分享模式不进首页）
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
