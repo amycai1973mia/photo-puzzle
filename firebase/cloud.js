@@ -287,10 +287,37 @@ if (isFirebaseConfigured()) {
     try { const m = await AM(), a = await getAuthInstance(); await m.signOut(a); } catch (e) { console.warn('guest signout', e); }
     try { for (const k of Object.keys(sessionStorage)) if (/firebase|pz_auth|pz_entr/i.test(k)) sessionStorage.removeItem(k); } catch (e) {}
     user = null; forcing = false; window.__guestForced = true; await setOwner(null); sessionStorage.setItem('pz_entry', 'guest'); render(); window.enterHome && window.enterHome(); })();
-  onAuthChange(async u => { if (forcing) return; if (shareMode()) { user = u; return; } user = u; await setOwner(u); render(); if (u) { pullBest(); if ($('s-entry').classList.contains('on')) window.enterHome && window.enterHome(); } });
+  onAuthChange(async u => { if (forcing) return; if (shareMode()) { user = u; return; } user = u; await setOwner(u); render(); if (u) { pullBest(); pullPlays(u.uid); if ($('s-entry').classList.contains('on')) window.enterHome && window.enterHome(); } });
 }
 
 else { if (!(window.pzIsShareMode && window.pzIsShareMode())) setOwner(null); loadLimitsFromServer(); }
+
+
+// ---- V1.23 拼图日历：登录用户的完成记录 → users/{uid}/plays/{ts}（只存 ts、n、ms、steps；不含照片/姓名/邮箱）----
+// 分享模式（朋友送的）从不触发 pz-play，这里再保险检查一次：分享链接绝不连到任何账号。
+const PLAY_FIELDS = r => ({ ts: Math.round(r.ts), n: r.n, ms: Math.round(r.ms || 0), steps: Math.round(r.steps || 0) });
+async function pushPlay(uid, rec) {
+  const doc = PLAY_FIELDS(rec);
+  if (window.__playsMock) { window.__playsMock.push({ uid, ...doc }); return; }
+  try { const { getDb, getFs } = await import('./firebase-app.js'); const f = await getFs(), db = await getDb();
+    await f.setDoc(f.doc(db, 'users', uid, 'plays', String(doc.ts)), doc); } catch (e) { console.warn('play save', e); }
+}
+window.addEventListener('pz-play', e => { const d = e.detail || {}; if (shareMode() || !user || !d.rec || d.owner !== user.uid) return; pushPlay(user.uid, d.rec); });
+async function pullPlays(uid) {
+  if (shareMode() || !uid) return;
+  let rows = [];
+  if (window.__playsMock) rows = window.__playsMock.filter(x => x.uid === uid);
+  else { try { const { getDb, getFs } = await import('./firebase-app.js'); const f = await getFs(), db = await getDb();
+    const qs = await f.getDocs(f.query(f.collection(db, 'users', uid, 'plays'), f.orderBy('ts', 'desc'), f.limit(1000)));
+    rows = qs.docs.map(x => x.data()); } catch (e) { console.warn('plays pull', e); return; } }
+  if (!user || user.uid !== uid) return;
+  if (window.pzMergePlays) window.pzMergePlays(uid, rows);
+  // 本机有、云端没有的（离线时记的）补传，最多 200 条
+  const have = new Set(rows.map(r => r.ts)); const mine = (window.pzPlaysOf ? window.pzPlaysOf(uid) : []).filter(r => !have.has(r.ts)).slice(-200);
+  for (const r of mine) await pushPlay(uid, r);
+  window.dispatchEvent(new Event('pz-plays-sync'));
+}
+window.pzPullPlays = pullPlays;
 
 window.PZsharePuzzle = sharePuzzle;
 window.addEventListener('pz-done', () => { const b = $('saveImg'), c = window.pzCur && window.pzCur(); if (b) b.style.display = c && c.sharedExp ? 'none' : ''; });

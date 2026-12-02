@@ -33,6 +33,19 @@ service cloud.firestore {
       // Admin V1 总览：数注册用户 / 近7日有云端活动
       allow read: if isAdmin();
     }
+    // V1.23-prod：拼图日历完成记录。仅本人可读/建/删；只能新建不能改；字段限 ts/n/ms/steps。不含照片、姓名、邮箱。管理员不开放。
+    match /users/{uid}/plays/{playId} {
+      allow read, delete: if isSignedIn() && request.auth.uid == uid;
+      allow create: if isSignedIn() && request.auth.uid == uid
+        && playId == string(request.resource.data.ts)
+        && request.resource.data.keys().hasOnly(['ts', 'n', 'ms', 'steps'])
+        && request.resource.data.keys().hasAll(['ts', 'n', 'ms'])
+        && request.resource.data.ts is int
+        && request.resource.data.n in [6, 12, 20, 30, 48]
+        && request.resource.data.ms is int && request.resource.data.ms >= 0 && request.resource.data.ms < 86400000
+        && (!('steps' in request.resource.data) || (request.resource.data.steps is int && request.resource.data.steps >= 0 && request.resource.data.steps < 100000));
+      allow update: if false;
+    }
     match /progress/{docId} {
       allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
       allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;
@@ -49,7 +62,7 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // V1.19-prod：保存上限配置（config/limits）公开只读，仅管理员可写。本次只改本机规则，不 deploy、不写线上文档。发布时 deploy 规则并用 seed-config-limits.json 写入该文档。请同时确认 shares.deleteAt 的 TTL。
+    // V1.19-prod：保存上限配置（config/limits）公开只读，仅管理员可写。V1.20 发布：已准备 deploy。公开 get；仅管理员可写。请同时确认 shares.deleteAt 的 TTL。
     match /config/limits {
       allow get: if true;
       allow list: if isAdmin();
