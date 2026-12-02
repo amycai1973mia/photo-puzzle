@@ -3,8 +3,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#E8590C"><link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="canonical" href="https://amycai1973mia.github.io/photo-puzzle/">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>家庭照片拼图</title>
+<title>家庭照片拼图 Family Photo Puzzle — kids puzzle game</title>
+<meta name="description" content="家庭照片拼图：用家人照片做拼图，并记录玩过的日子。Family Photo Puzzle: turn family photos into puzzles and keep a puzzle calendar. Family Photo Puzzle : transformez vos photos de famille en puzzles, avec un calendrier de jeu. 中 / EN / FR.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="家庭照片拼图 Family Photo Puzzle — kids puzzle game">
+<meta property="og:description" content="家庭照片拼图：用家人照片做拼图。Family Photo Puzzle: a family photo puzzle app in Chinese, English and French, with a puzzle calendar.">
+<meta property="og:url" content="https://amycai1973mia.github.io/photo-puzzle/">
+<meta property="og:image" content="https://amycai1973mia.github.io/photo-puzzle/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Family Photo Puzzle">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="家庭照片拼图 Family Photo Puzzle — kids puzzle game">
+<meta name="twitter:description" content="家庭照片拼图：用家人照片做拼图。Family Photo Puzzle: a family photo puzzle app in Chinese, English and French, with a puzzle calendar.">
+<meta name="twitter:image" content="https://amycai1973mia.github.io/photo-puzzle/icon-512.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overscroll-behavior:none}
@@ -418,7 +435,7 @@ html[lang=fr] #s-cal .calPgTitle{font-size:17px}
 #s-lang{background:#FDF6EC;color:#2B2B2B;padding:0 24px max(12px, calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 8px));min-height:100vh;min-height:100dvh;justify-content:space-between;align-items:center;font-size:17px}
 #s-lang .lpTop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 0 16px;width:100%}
 #s-lang .lpLogo{width:84px;height:84px;border-radius:24px;background:#FFE2D1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(232,100,27,.16);margin-bottom:18px}
-#s-lang .lpName{font-size:22px;font-weight:700;line-height:30px;margin-bottom:8px}
+#s-lang .lpName{font-size:22px;font-weight:700;line-height:30px;margin:0 0 8px}
 #s-lang .lpBottom{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:stretch}
 #s-lang .lpList{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(80,50,20,.08),0 1px 2px rgba(80,50,20,.04);overflow:hidden;padding:0 16px}
 #s-lang .lpRow{height:62px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 6px;background:none;border:0;font:inherit;font-size:18px;font-weight:500;color:#2B2B2B;cursor:pointer;position:relative;margin:0;min-height:0}
@@ -488,14 +505,16 @@ body.orient-land #s-lang .lpRow{height:48px}
 body.orient-land #s-lang .lpGo{height:52px}
 body.orient-land #s-lang .lpMore{padding:6px 0 8px}
 body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
+#s-lang .lpName{margin:0 0 8px}
+.top h1{font-size:1.2em;margin:0;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 </style></head><body>
 <div id="voice"></div>
 
 <section class="screen on" id="s-entry">
   <div class="langChips"><button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
   <div class="entryCard">
-    <img src="icon.svg" alt="" style="width:96px;height:96px">
-    <p class="brandName">Family Photo Puzzle</p>
+    <img src="icon.svg" alt="" role="presentation" style="width:96px;height:96px">
+    <h1 class="brandName">Family Photo Puzzle</h1>
     <p class="tagline">🌿 <span data-t="tagline"></span> 🌿</p>
     <div id="authMsg" role="status"></div>
     <button class="eBtn gBtn" id="authGoogle"><svg class="gLogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span data-t="google"></span></button>
@@ -507,7 +526,7 @@ body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
 <section class="screen" id="s-settings">
   <div class="setHead">
     <button class="back-pill" type="button" data-back="s-home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.2 3.2L4.6 8l5.6 4.8" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="backShort">返回</span></button>
-    <h2 class="setTitle" data-t="settings">设置</h2>
+    <h1 class="setTitle" data-t="settings">设置</h1>
   </div>
   <div class="setList">
     <div class="setSec">
@@ -537,7 +556,7 @@ body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
     </div>
     <div class="setSec" id="setAbout">
       <div class="setSec-label" data-t="setAbout">关于</div>
-      <div class="setCard aboutCard"><div class="aboutRow"><span class="ak" data-t="aboutVer">版本</span><span class="av" id="aboutVer"></span></div><div class="aboutRow"><span class="ak" data-t="aboutBy">出品</span><span class="av withLogo"><svg class="mcLogo" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E8641B"/><path fill="#fff" d="M14 49V15.5h8.6L32 32.2 41.4 15.5H50V49h-7.6V30.2L32 46.2 21.6 30.2V49Z"/></svg>Minicon Ltd.</span></div><div class="aboutCopy" data-t="copyright"></div></div>
+      <div class="setCard aboutCard"><div class="aboutRow"><span class="ak" data-t="aboutVer">版本</span><span class="av" id="aboutVer"></span></div><div class="aboutRow"><span class="ak" data-t="aboutBy">出品</span><span class="av withLogo"><svg class="mcLogo" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E8641B"/><path fill="#fff" d="M14 49V15.5h8.6L32 32.2 41.4 15.5H50V49h-7.6V30.2L32 46.2 21.6 30.2V49Z"/></svg>Minicome Ltd.</span></div><div class="aboutCopy" data-t="copyright"></div></div>
     </div>
   </div>
 </section>
@@ -581,7 +600,7 @@ body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
 </section>
 
 <section class="screen" id="s-cal">
-  <div class="calPgHead"><button class="back-pill" type="button" data-back="s-home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.2 3.2L4.6 8l5.6 4.8" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="backShort">返回</span></button><h2 class="calPgTitle" data-t="calTitle"></h2></div>
+  <div class="calPgHead"><button class="back-pill" type="button" data-back="s-home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.2 3.2L4.6 8l5.6 4.8" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="backShort">返回</span></button><h1 class="calPgTitle" data-t="calTitle"></h1></div>
   <div class="calBody">
     <div class="calLeft"><div class="hCard calCard" id="calCard">
 <div class="calHead"><button class="calNav" id="calPrev" type="button" aria-label="prev"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.6 2.6L3.8 7l4.8 4.4" stroke="#2B2B2B" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="month" id="calMonth"></div><button class="calNav" id="calNext" type="button" aria-label="next"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.4 2.6L10.2 7l-4.8 4.4" stroke="#2B2B2B" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -594,7 +613,7 @@ body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
 </section>
 
 <section class="screen" id="s-lang">
-  <div class="lpTop"><div class="lpLogo" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 38 38" fill="none"><path d="M8.2 8.4h7.4A4.5 4.5 0 1 1 23.4 8.4H30v7.4A4.5 4.5 0 1 0 30 23.4V30h-7.4A4.5 4.5 0 1 1 15.6 30H8.2v-7.4A4.5 4.5 0 1 0 8.2 15.8V8.4z" fill="#E8641B"/></svg></div><div class="lpName" data-t="homeTitle"></div><div class="lpSlogan" data-th="sloganHtml"></div></div>
+  <div class="lpTop"><div class="lpLogo" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 38 38" fill="none"><path d="M8.2 8.4h7.4A4.5 4.5 0 1 1 23.4 8.4H30v7.4A4.5 4.5 0 1 0 30 23.4V30h-7.4A4.5 4.5 0 1 1 15.6 30H8.2v-7.4A4.5 4.5 0 1 0 8.2 15.8V8.4z" fill="#E8641B"/></svg></div><h1 class="lpName" data-t="homeTitle"></h1><div class="lpSlogan" data-th="sloganHtml"></div></div>
   <div class="lpBottom">
     <div class="hCard lpList" role="radiogroup" aria-label="Language"><button type="button" class="lpRow" role="radio" data-lang="zh"><span class="opt">简体中文</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button type="button" class="lpRow" role="radio" data-lang="en"><span class="opt">English</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button type="button" class="lpRow" role="radio" data-lang="fr"><span class="opt">Français</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
     <div class="lpMore" data-t="moreLangs"></div>
@@ -604,7 +623,7 @@ body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
 </section>
 
 <section class="screen" id="s-list">
-  <div class="top"><button class="btn small" data-back="s-home" data-t="back"></button><h2 data-t="myPuzzles"></h2><span style="width:56px"></span></div>
+  <div class="top"><button class="btn small" data-back="s-home" data-t="back"></button><h1 data-t="myPuzzles"></h1><span style="width:56px"></span></div>
   <div class="tabs"><button class="btn sel" id="tabTodo" data-t="tabTodo"></button><button class="btn" id="tabDone" data-t="tabDone"></button></div>
   <p class="tip" id="quotaLine"></p>
   <p class="tip" id="emptyTip"></p>
@@ -626,7 +645,7 @@ body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
 </section>
 
 <section class="screen" id="s-source">
-  <div class="top"><button class="btn small" data-back="s-home">◀</button><h2 data-t="pickPhoto"></h2><span style="width:56px"></span></div>
+  <div class="top"><button class="btn small" data-back="s-home">◀</button><h1 data-t="pickPhoto"></h1><span style="width:56px"></span></div>
   <p class="tip" data-t="pickTip"></p>
   <div class="samples" id="samples"></div>
   <div class="row">
@@ -638,7 +657,7 @@ body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
 </section>
 
 <section class="screen" id="s-crop">
-  <div class="top"><button class="btn small" data-back="s-source">◀</button><h2 data-t="adjustTip" style="font-size:.85em;white-space:normal"></h2><span style="width:56px"></span></div>
+  <div class="top"><button class="btn small" data-back="s-source">◀</button><h1 data-t="adjustTip" style="font-size:.85em;white-space:normal"></h1><span style="width:56px"></span></div>
   <div id="cropBox"><canvas id="cropCv" width="600" height="600"></canvas></div>
   <div class="cropCtl">
   <div class="warn" id="qualWarn" style="margin:4px;padding:4px 12px;font-size:.8em"></div>
@@ -653,7 +672,7 @@ body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
 </section>
 
 <section class="screen" id="s-pieces">
-  <div class="top"><button class="btn small" data-back="s-crop">◀</button><h2 data-t="howMany"></h2><span style="width:56px"></span></div>
+  <div class="top"><button class="btn small" data-back="s-crop">◀</button><h1 data-t="howMany"></h1><span style="width:56px"></span></div>
   <canvas id="previewCv" width="300" height="300" style="width:min(56vw,34vh,300px);border:5px solid #1E1E1E;border-radius:16px;margin:6px"></canvas>
   <div class="row" id="pieceChoices"></div>
   <button class="btn primary wide" id="startPlay"><span class="ic">▶</span><span data-t="start"></span></button>
@@ -761,13 +780,13 @@ Object.assign(TXT.fr,{setSoundSec:'Son et affichage',setGeneral:'Général',setM
 Object.assign(TXT.zh,{homeTitle:'家庭照片拼图',diffLabel:'难度',diffKeep:'会一直保持',howShort:'怎么玩',calTitle:'拼图日历',calPrev:'上个月',calNext:'下个月',calWeek:['一','二','三','四','五','六','日'],calMonth:(y,m)=>`${y}年${m+1}月`,calSummary:(d,s)=>`本月玩了 ${d} 天 · 连续 ${s} 天`,dayTitle:(m,d,w)=>`${m+1}月${d}日 · ${['周日','周一','周二','周三','周四','周五','周六'][w]}`,daySub:n=>`完成 ${n} 个拼图`,dayDetail:(lv,n)=>`${lv} ${n}块`,dayDur:s=>`用时 ${s}`});
 Object.assign(TXT.en,{homeTitle:'Family Photo Puzzle',diffLabel:'Difficulty',diffKeep:'Stays selected',howShort:'How to play',calTitle:'Puzzle calendar',calPrev:'Previous month',calNext:'Next month',calWeek:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],calMonth:(y,m)=>`${['January','February','March','April','May','June','July','August','September','October','November','December'][m]} ${y}`,calSummary:(d,s)=>`Played ${d} ${d===1?'day':'days'} this month · ${s}-day streak`,dayTitle:(m,d,w)=>`${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][w]}, ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m]} ${d}`,daySub:n=>`${n} ${n===1?'puzzle':'puzzles'} completed`,dayDetail:(lv,n)=>`${lv} ${n} pcs`,dayDur:s=>`Time ${s}`});
 Object.assign(TXT.fr,{homeTitle:'Family Photo Puzzle',diffLabel:'Difficulté',diffKeep:'Toujours mémorisée',howShort:'Comment jouer',calTitle:'Calendrier des puzzles',calPrev:'Mois précédent',calNext:'Mois suivant',calWeek:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],calMonth:(y,m)=>`${['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][m]} ${y}`,calSummary:(d,s)=>`${d} ${d>1?'jours joués':'jour joué'} ce mois · série de ${s} ${s>1?'jours':'jour'}`,dayTitle:(m,d,w)=>`${['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'][w]} ${d} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m]}`,daySub:n=>`${n} ${n>1?'puzzles terminés':'puzzle terminé'}`,dayDetail:(lv,n)=>`${lv} ${n} pièces`,dayDur:s=>`Durée ${s}`});
-Object.assign(TXT.zh,{sloganHtml:'真爱相伴，<em>拼出一个美好的未来</em>',calRowTitle:'拼图日历',calRow:(d,s)=>`本月 ${d} 天 · 连续 ${s} 天`,calSummary:(d,s)=>`本月 ${d} 天 · 连续 ${s} 天`,dayNone:'这天还没有完成拼图',madeBy:'由 Minicon Ltd. 出品',copyright:'© 2026 Minicon Ltd. 版权所有',moreLangs:'更多语言即将推出',setAbout:'关于',aboutVer:'版本',aboutBy:'出品',langChip:'语言'});
-Object.assign(TXT.en,{sloganHtml:'With love beside you, <em>piece together a beautiful future.</em>',calRowTitle:'Puzzle calendar',calRow:(d,s)=>`${d} ${d===1?'day':'days'} · ${s} in a row`,calSummary:(d,s)=>`${d} ${d===1?'day':'days'} this month · ${s}-day streak`,dayNone:'No puzzles completed this day',madeBy:'Made by Minicon Ltd.',copyright:'© 2026 Minicon Ltd. All rights reserved.',moreLangs:'More languages coming soon',setAbout:'About',aboutVer:'Version',aboutBy:'Made by',langChip:'Language'});
-Object.assign(TXT.fr,{sloganHtml:'L’amour à vos côtés, <em>assemblons un bel avenir.</em>',calRowTitle:'Calendrier',calRow:(d,s)=>`${d} j · série ${s}`,calSummary:(d,s)=>`${d} ${d>1?'jours':'jour'} ce mois · série de ${s} ${s>1?'jours':'jour'}`,dayNone:'Aucun puzzle terminé ce jour-là',madeBy:'Une création de Minicon Ltd.',copyright:'© 2026 Minicon Ltd. Tous droits réservés.',moreLangs:'D’autres langues arrivent bientôt',setAbout:'À propos',aboutVer:'Version',aboutBy:'Création',langChip:'Langue'});
-const APP_VER='V1.24';
+Object.assign(TXT.zh,{sloganHtml:'真爱相伴，<em>拼出一个美好的未来</em>',calRowTitle:'拼图日历',calRow:(d,s)=>`本月 ${d} 天 · 连续 ${s} 天`,calSummary:(d,s)=>`本月 ${d} 天 · 连续 ${s} 天`,dayNone:'这天还没有完成拼图',seoTitle:'家庭照片拼图 Family Photo Puzzle — kids puzzle game',madeBy:'由 Minicome Ltd. 出品',copyright:'© 2026 Minicome Ltd. 版权所有',moreLangs:'更多语言即将推出',setAbout:'关于',aboutVer:'版本',aboutBy:'出品',langChip:'语言'});
+Object.assign(TXT.en,{sloganHtml:'With love beside you, <em>piece together a beautiful future.</em>',calRowTitle:'Puzzle calendar',calRow:(d,s)=>`${d} ${d===1?'day':'days'} · ${s} in a row`,calSummary:(d,s)=>`${d} ${d===1?'day':'days'} this month · ${s}-day streak`,dayNone:'No puzzles completed this day',seoTitle:'Family Photo Puzzle — kids puzzle game · 家庭照片拼图',madeBy:'Made by Minicome Ltd.',copyright:'© 2026 Minicome Ltd. All rights reserved.',moreLangs:'More languages coming soon',setAbout:'About',aboutVer:'Version',aboutBy:'Made by',langChip:'Language'});
+Object.assign(TXT.fr,{sloganHtml:'L’amour à vos côtés, <em>assemblons un bel avenir.</em>',calRowTitle:'Calendrier',calRow:(d,s)=>`${d} j · série ${s}`,calSummary:(d,s)=>`${d} ${d>1?'jours':'jour'} ce mois · série de ${s} ${s>1?'jours':'jour'}`,dayNone:'Aucun puzzle terminé ce jour-là',seoTitle:'Family Photo Puzzle — kids puzzle game · 家庭照片拼图',madeBy:'Une création de Minicome Ltd.',copyright:'© 2026 Minicome Ltd. Tous droits réservés.',moreLangs:'D’autres langues arrivent bientôt',setAbout:'À propos',aboutVer:'Version',aboutBy:'Création',langChip:'Langue'});
+const APP_VER='V1.25';
 let LANG=localStorage.getItem('pz_lang');if(!TXT[LANG])LANG='zh'; // V1.12 默认简体中文
 const t=k=>TXT[LANG][k],V=k=>TXT[LANG].v[k];
-function applyLang(){document.documentElement.lang={zh:'zh-CN',en:'en',fr:'fr'}[LANG];document.title=t('title').replace('🧩 ','');
+function applyLang(){document.documentElement.lang={zh:'zh-CN',en:'en',fr:'fr'}[LANG];document.title=t('seoTitle')||t('title').replace('🧩 ','');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
  document.querySelectorAll('.langChips button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===LANG));try{window.dispatchEvent(new Event('pz-lang'))}catch(e){}if(S.labs[0]&&!S.labs[0].edited)S.labs[0].txt=t('labelDefault')(new Date());if(typeof renderLabs==='function')renderLabs();
  if($('s-play').classList.contains('on')){upd();buildQ()}if($('s-pieces').classList.contains('on'))buildChoices();buildHomeDiff();setToggles();syncSettingsUi();try{renderCal()}catch(e){}renderList();if($('tut').classList.contains('on'))tutShow(tutI);try{document.querySelectorAll('.orientBtn').forEach(b=>b.classList.toggle('sel',b.dataset.orient===orientPref()))}catch(e){}if(isShareMode())syncSharePlayUi&&syncSharePlayUi()}
@@ -903,7 +922,7 @@ async function renderList(){await migrate();const every=(await dbAll()).sort((a,
   const dn=Object.keys(p.done||{}).filter(k=>p.done[k]).map(Number).sort((a,b)=>a-b);const bk=Object.keys(p.bestMs||{}).map(Number).sort((a,b)=>b-a)[0];
   const od=Object.keys(p.oldDone||{}).filter(k=>p.oldDone[k]).map(Number).sort((a,b)=>a-b);const obk=Object.keys(p.oldBest||{}).map(Number).sort((a,b)=>b-a)[0];
   const bl=bk?t('bestT')(bk,...fmt(p.bestMs[bk]),(p.bestSteps&&p.bestSteps[bk]!=null)?p.bestSteps[bk]:null):obk?t('oldBest')(obk,...fmt(p.oldBest[obk])):t('noBest');
-  c.innerHTML=`<img src="${p.thumb}" alt=""><div class="lv">${t('lastLv')(N,p.correct||0)}</div><div class="bd">${dn.map(n=>`<span>✓${n}</span>`).join('')+od.map(n=>`<span class="old">${t('oldTag')}✓${n}</span>`).join('')||`<span class="no">${t('notDone')}</span>`}</div><div class="best">${bl}</div><button class="btn small go">${done?'🔁 '+t('replay'):'▶ '+t('continue')}</button>${p.sharedExp?'':`<button class="btn small share">${t('shareOne')}</button>`}<button class="del" aria-label="delete">✕</button>`;
+  c.innerHTML=`<img src="${p.thumb}" alt="${String(p.label||t('homeTitle')).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}"><div class="lv">${t('lastLv')(N,p.correct||0)}</div><div class="bd">${dn.map(n=>`<span>✓${n}</span>`).join('')+od.map(n=>`<span class="old">${t('oldTag')}✓${n}</span>`).join('')||`<span class="no">${t('notDone')}</span>`}</div><div class="best">${bl}</div><button class="btn small go">${done?'🔁 '+t('replay'):'▶ '+t('continue')}</button>${p.sharedExp?'':`<button class="btn small share">${t('shareOne')}</button>`}<button class="del" aria-label="delete">✕</button>`;
   if(c.querySelector('.share'))onTap(c.querySelector('.share'),()=>window.PZsharePuzzle?window.PZsharePuzzle(p):alert(t('title')));
   onTap(c.querySelector('.go'),()=>{backTo='s-list';openPuzzle(p,done)});onTap(c.querySelector('img'),()=>{backTo='s-list';openPuzzle(p,done)});onTap(c.querySelector('.del'),()=>{delId=p.id;$('delBox').classList.add('on')});L.appendChild(c)})}
 onTap($('listBtn'),()=>go('s-list'));onTap($('tabTodo'),()=>{listTab='todo';renderList()});onTap($('tabDone'),()=>{listTab='done';renderList()});
@@ -1023,7 +1042,7 @@ function startPuzzle(resume){document.body.classList.remove('ending');runFrom=0;
  pos=(resume&&CUR.pos&&CUR.pos.length===N)?CUR.pos.slice():shuffle(N);if(!resume||CUR.minSteps==null)CUR.minSteps=minSwaps(pos);const url=CUR.image;els=[];
  for(let k=0;k<N;k++){const d=document.createElement('div');d.className='pc';d.dataset.k=k;d.style.backgroundImage=`url(${url})`;b.appendChild(d);els[k]=d}
  const fr=document.createElementNS('http://www.w3.org/2000/svg','svg');fr.id='okFrames';fr.setAttribute('aria-hidden','true');b.appendChild(fr);
- go('s-play');syncSharePlayUi();clearTimeout(vT);$('voice').classList.add('hide');try{speechSynthesis.cancel()}catch(e){}layout();$('thumb').style.backgroundImage=`url(${url})`;$('bigThumbImg').src=url;
+ go('s-play');syncSharePlayUi();clearTimeout(vT);$('voice').classList.add('hide');try{speechSynthesis.cancel()}catch(e){}layout();$('thumb').style.backgroundImage=`url(${url})`;$('bigThumbImg').src=url;$('bigThumbImg').alt=t('setThumb');
  const pk=document.createElement('div');pk.className='peek';pk.id='peek';pk.style.backgroundImage=`url(${url})`;b.appendChild(pk);onTap(pk,hidePeek);
  pos.forEach((k,c)=>{if(k===c)els[k].classList.add('ok')});drawFrames();upd();persist();setToggles();tStart()}
 function cellOf(k){return pos.indexOf(k)}

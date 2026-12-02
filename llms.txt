@@ -1,0 +1,30 @@
+# Family Photo Puzzle（家庭照片拼图）
+
+> Family photo puzzle app in Chinese, English and French, made by Minicome Ltd.
+
+Family Photo Puzzle（家庭照片拼图）is a web app for families and kids. It is made by Minicome Ltd.
+
+Live site: https://amycai1973mia.github.io/photo-puzzle/
+
+## Core features
+
+- Upload family photos to make puzzles
+- Puzzle calendar check-in records
+- Language switching (Chinese, English, French)
+- Portrait and landscape support
+
+## Main pages
+
+- Home
+- Language picker (shown the first time)
+- Calendar page
+- Settings, including About
+
+## Who it is for
+
+- Families
+- Kids
+
+## About
+
+- Made by Minicome Ltd.

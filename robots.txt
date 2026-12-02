@@ -1,0 +1,26 @@
+# GitHub Pages project-site note:
+# Crawlers only honor robots.txt at the domain root:
+#   https://amycai1973mia.github.io/robots.txt
+# This file is published at
+#   https://amycai1973mia.github.io/photo-puzzle/robots.txt
+# and is NOT used by crawlers while the app lives on a project-site path.
+# It will take effect if the site is served at a domain root
+# (for example, puzzle.minicome.com).
+# The same limitation applies to /photo-puzzle/llms.txt: some AI crawlers
+# look for /llms.txt at the domain root.
+# No Sitemap line: this is a single-page app and there is no sitemap.xml.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Allow: /
