@@ -301,7 +301,7 @@ body.orient-port #s-play .top{gap:3px}body.orient-port #s-play .top .btn.small{m
 #shareTag{display:none;font-size:.72em;font-weight:800;color:#E8590C;background:#FFE8D4;border:2px solid #E8590C;border-radius:12px;padding:2px 8px;white-space:nowrap}
 body.share-mode #shareTag{display:inline-block}
 body.share-mode #saveImg,body.share-mode #newPhoto,body.share-mode #fbOpen,body.share-mode #setBtn,body.share-mode #acctSlot,body.share-mode #setAcct{display:none!important}
-body.share-mode #s-entry,body.share-mode #s-home,body.share-mode #s-list,body.share-mode #s-settings,body.share-mode #s-source,body.share-mode #s-crop,body.share-mode #s-pieces,body.share-mode #s-bye{pointer-events:none}
+body.share-mode #s-entry,body.share-mode #s-home,body.share-mode #s-list,body.share-mode #s-settings,body.share-mode #s-source,body.share-mode #s-crop,body.share-mode #s-pieces,body.share-mode #s-bye,body.share-mode #s-lang,body.share-mode #s-cal{pointer-events:none}
 .dirBtn{min-height:48px;min-width:56px;padding:4px 10px;font-size:.8em}
 .orientBtn{min-height:48px;padding:4px 12px;font-size:.8em}
 /* 横屏：棋盘在左，控制在右侧，文字可读、计时不折行 */
@@ -326,7 +326,7 @@ body.orient-land #s-share-end{padding:12px 16px}
 #s-home .hTitle .mark{width:28px;height:28px;border-radius:8px;background:#FFE2D1;display:flex;align-items:center;justify-content:center;flex:none}
 #s-home .hTitle h1{margin:0;font-size:20px;font-weight:700;line-height:28px;color:#2B2B2B;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #s-home .menuPill{position:relative;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:0;border-radius:99px;box-shadow:0 2px 6px rgba(80,46,16,.12);flex:none;cursor:pointer;padding:0;min-height:0;min-width:0;margin:0}
-#s-home .menuPill::after,#s-home .calNav::after{content:"";position:absolute;inset:-6px}
+#s-home .menuPill::after,#s-home .langChip::after,#s-cal .calNav::after{content:"";position:absolute;inset:-6px}
 #s-home .hBody{width:100%;max-width:520px;display:block}
 #s-home #newBtn.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;min-height:52px;margin:8px 0 4px;background:#E8641B;color:#fff;border:0;border-radius:16px;font:inherit;font-size:17px;font-weight:700;line-height:24px;box-shadow:0 4px 12px rgba(232,100,27,.28);cursor:pointer;padding:0}
 #s-home .hLabel{font-size:13px;font-weight:500;line-height:18px;color:#8A8178;padding:14px 4px 8px 16px;letter-spacing:.02em;display:flex;align-items:baseline;justify-content:space-between}
@@ -347,36 +347,25 @@ html[lang=fr] #s-home .diffOpt .name{font-size:11.5px;line-height:13px;min-heigh
 #s-home .hlabel{flex:1;font-size:17px;font-weight:500;line-height:24px;color:#2B2B2B;min-width:0}
 #s-home .hvalue{display:flex;align-items:center;gap:4px;flex:none;font-size:15px;font-weight:400;line-height:20px;color:#8A8178}
 #s-home .hSec2{padding-top:16px}
-#s-home .calCard{padding:14px 14px 12px}
-#s-home .calHead{display:flex;align-items:center;justify-content:space-between;height:36px;margin-bottom:8px;padding:0 2px}
-#s-home .calHead .month{font-size:17px;font-weight:700;line-height:24px;color:#2B2B2B}
-#s-home .calNav{position:relative;width:32px;height:32px;border:0;background:#F7F0E6;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0;min-height:0;min-width:0;margin:0}
-#s-home .calWeek{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:2px}
-#s-home .calWeek span{text-align:center;font-size:12px;font-weight:500;line-height:20px;color:#A89F96;padding:4px 0 6px}
-#s-home #calGrid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:44px}
-#s-home .day{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font:inherit;font-size:15px;font-weight:500;line-height:20px;color:#2B2B2B;background:none;border:0;padding:0;margin:0;min-height:0;min-width:0}
-#s-home button.day{cursor:pointer}
-#s-home .day .num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
-#s-home .day.out .num{color:#C5BDB4}
-#s-home .day.future .num{color:#B0A89F}
-#s-home .day.played .num{background:#E8641B;color:#fff;font-weight:700}
-#s-home .day.out.played .num{background:#F3C2A4;color:#fff;font-weight:600}
-#s-home .day.today .num{box-shadow:0 0 0 2px #E8641B}
-#s-home .day.today.played .num{background:#E8641B;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #E8641B}
-#s-home .calSummary{text-align:center;font-size:13px;font-weight:400;line-height:18px;color:#8A8178;padding-top:10px;margin-top:4px;border-top:1px solid #EDE6DB}
+#s-cal .calCard{padding:14px 14px 12px}
+#s-cal .calHead{display:flex;align-items:center;justify-content:space-between;height:36px;margin-bottom:8px;padding:0 2px}
+#s-cal .calHead .month{font-size:17px;font-weight:700;line-height:24px;color:#2B2B2B}
+#s-cal .calNav{position:relative;width:32px;height:32px;border:0;background:#F7F0E6;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0;min-height:0;min-width:0;margin:0}
+#s-cal .calWeek{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:2px}
+#s-cal .calWeek span{text-align:center;font-size:12px;font-weight:500;line-height:20px;color:#A89F96;padding:4px 0 6px}
+#s-cal #calGrid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:44px}
+#s-cal .day{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font:inherit;font-size:15px;font-weight:500;line-height:20px;color:#2B2B2B;background:none;border:0;padding:0;margin:0;min-height:0;min-width:0}
+#s-cal button.day{cursor:pointer}
+#s-cal .day .num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+#s-cal .day.out .num{color:#C5BDB4}
+#s-cal .day.future .num{color:#B0A89F}
+#s-cal .day.played .num{background:#E8641B;color:#fff;font-weight:700}
+#s-cal .day.out.played .num{background:#F3C2A4;color:#fff;font-weight:600}
+#s-cal .day.today .num{box-shadow:0 0 0 2px #E8641B}
+#s-cal .day.today.played .num{background:#E8641B;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #E8641B}
+#s-cal .calSummary{text-align:center;font-size:13px;font-weight:400;line-height:18px;color:#8A8178;padding-top:10px;margin-top:4px;border-top:1px solid #EDE6DB}
 #calDim{display:none;position:fixed;inset:0;background:rgba(40,28,16,.45);z-index:3600}
 #calDim.on{display:block}
-#daySheet{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;z-index:3601;box-shadow:0 -8px 32px rgba(40,28,16,.18);padding:8px 0 0;padding-bottom:max(16px, calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 16px));max-height:80vh;overflow:hidden;flex-direction:column;color:#2B2B2B;font-size:16px}
-#daySheet.on{display:flex}
-#dayList{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
-#daySheet .sheet-handle{width:36px;height:4px;border-radius:99px;background:#D9D1C7;margin:4px auto 8px}
-#daySheet .dayTitle{text-align:center;font-size:18px;font-weight:700;line-height:26px;padding:8px 20px 2px}
-#daySheet .daySub{text-align:center;font-size:13px;font-weight:400;line-height:18px;color:#8A8178;padding:0 20px 10px}
-#daySheet .dayRow{min-height:56px;display:flex;align-items:center;padding:10px 24px;font-size:16px;font-weight:500;line-height:22px;position:relative}
-#daySheet .dayRow + .dayRow::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:#EDE6DB}
-#daySheet .dayRow .when{flex:none;width:52px;font-size:15px;font-weight:700;letter-spacing:.01em}
-#daySheet .dayRow .detail{flex:1;min-width:0;font-weight:500}
-#daySheet .dayRow .dur{flex:none;font-size:14px;font-weight:400;color:#8A8178}
 /* 横屏：左列（新拼图/难度/列表）+ 右列（日历） */
 body.orient-land #s-home{padding:0 16px 12px}
 body.orient-land #s-home .hHead{max-width:880px;height:44px;margin:2px 0}
@@ -386,13 +375,119 @@ body.orient-land #s-home .hLabel{padding-top:8px;padding-bottom:6px}
 body.orient-land #s-home .hrow{height:46px;min-height:46px}
 body.orient-land #s-home .hSec2{padding-top:10px}
 body.orient-land #s-home .hRight .hLabel{padding-top:2px}
-body.orient-land #s-home .calCard{padding:8px 12px 8px}
-body.orient-land #s-home .calHead{height:32px;margin-bottom:2px}
-body.orient-land #s-home .calWeek span{padding:2px 0 2px}
-body.orient-land #s-home #calGrid{grid-auto-rows:34px}
-body.orient-land #s-home .day .num{width:28px;height:28px;font-size:14px}
-body.orient-land #s-home .calSummary{padding-top:6px;margin-top:2px}
-body.orient-land #daySheet{max-height:85vh}
+/* ===== V1.24-prod 首页 v2：口号横幅、语言芯片、日历收成一行、页脚、选语言页、日历页 ===== */
+#s-home{min-height:100vh;min-height:100dvh;padding:0 16px max(10px, calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 6px))}
+#s-home .hActs{display:flex;align-items:center;gap:8px;flex:none}
+#s-home .langChip{position:relative;height:36px;display:inline-flex;align-items:center;gap:4px;padding:0 10px 0 12px;background:#fff;border:0;border-radius:99px;box-shadow:0 2px 6px rgba(80,46,16,.12);font:inherit;font-size:14px;font-weight:500;line-height:1;color:#2B2B2B;cursor:pointer;min-height:0;min-width:0;margin:0;white-space:nowrap}
+#s-home .hTitle h1{font-size:18px;line-height:26px}
+#s-home .hero{margin:6px 0 4px;padding:14px 16px;background:linear-gradient(180deg,#FFF8F1 0%,#FFEFE3 100%);border-radius:16px;box-shadow:0 1px 3px rgba(80,50,20,.05);text-align:center}
+#s-home .hero .motif{display:flex;justify-content:center;margin-bottom:8px}
+#s-home .hero .slogan,#s-lang .lpSlogan{font-size:15px;font-weight:500;line-height:24px;color:#9A5A38;letter-spacing:.04em}
+html:not([lang=zh-CN]) #s-home .hero .slogan,html:not([lang=zh-CN]) #s-lang .lpSlogan{letter-spacing:0;font-size:14.5px;line-height:22px}
+html:not([lang=zh-CN]) #s-home .hero .slogan,html:not([lang=zh-CN]) #s-lang .lpSlogan,html:not([lang=zh-CN]) .brandFoot,html:not([lang=zh-CN]) #setAbout{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+#s-home .hero .slogan em,#s-lang .lpSlogan em{font-style:normal;display:block}
+#s-home #newBtn.cta{margin:10px 0 2px}
+#s-home .hico.mint{background:#D5F5E3}
+#s-home .hrow .hlabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-home #calBtn .hvalue{font-size:13px;white-space:nowrap}
+.brandFoot{margin-top:auto;padding-top:14px;text-align:center;flex:none;width:100%}
+.brandFoot .by{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:500;line-height:22px;color:#5E554C}
+.brandFoot .mcLogo{flex:none;display:block}
+.brandFoot .copy{font-size:11.5px;line-height:18px;color:#8A8178;margin-top:4px}
+/* 日历页 */
+#s-cal{background:#FDF6EC;color:#2B2B2B;padding:0 16px max(16px, calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 16px));align-items:center;justify-content:flex-start;font-size:17px}
+#s-cal .calPgHead{width:100%;max-width:520px;height:56px;display:flex;align-items:center;position:relative;flex:none;margin:4px 0 8px}
+#s-cal .back-pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px 0 10px;background:#fff;border:0;border-radius:99px;box-shadow:0 2px 6px rgba(80,46,16,.12);color:#2B2B2B;font:inherit;font-size:15px;font-weight:500;line-height:1;cursor:pointer;min-height:0;min-width:0;margin:0}
+#s-cal .calPgTitle{position:absolute;left:96px;right:96px;text-align:center;font-size:20px;font-weight:700;line-height:28px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+html[lang=fr] #s-cal .calPgTitle{font-size:17px}
+#s-cal .calBody{width:100%;max-width:520px;display:block}
+#s-cal .hCard{background:#fff;border:0;border-radius:16px;box-shadow:0 2px 8px rgba(80,50,20,.08),0 1px 2px rgba(80,50,20,.04);overflow:hidden}
+#s-cal #calGrid{grid-auto-rows:48px}
+#s-cal .day .num{width:34px;height:34px}
+#s-cal .day.sel:not(.today) .num{box-shadow:0 0 0 2px #fff,0 0 0 4px #9A5A38}
+#s-cal .dayHead{padding:18px 4px 8px 16px}
+#s-cal .dayTitle{font-size:15px;font-weight:700;line-height:22px;color:#2B2B2B}
+#s-cal .daySub{font-size:13px;font-weight:400;line-height:18px;color:#8A8178;margin-top:2px}
+#s-cal .dayCard[hidden]{display:none}
+#s-cal .dayRow{min-height:56px;display:flex;align-items:center;padding:10px 16px;font-size:16px;font-weight:500;line-height:22px;position:relative;gap:8px}
+#s-cal .dayRow + .dayRow::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:#EDE6DB}
+#s-cal .dayRow .when{flex:none;width:52px;font-size:15px;font-weight:700;letter-spacing:.01em}
+#s-cal .dayRow .detail{flex:1;min-width:0;font-weight:500}
+#s-cal .dayRow .dur{flex:none;font-size:14px;font-weight:400;color:#8A8178}
+/* 首次选语言页 */
+#s-lang{background:#FDF6EC;color:#2B2B2B;padding:0 24px max(12px, calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 8px));min-height:100vh;min-height:100dvh;justify-content:space-between;align-items:center;font-size:17px}
+#s-lang .lpTop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 0 16px;width:100%}
+#s-lang .lpLogo{width:84px;height:84px;border-radius:24px;background:#FFE2D1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(232,100,27,.16);margin-bottom:18px}
+#s-lang .lpName{font-size:22px;font-weight:700;line-height:30px;margin-bottom:8px}
+#s-lang .lpBottom{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:stretch}
+#s-lang .lpList{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(80,50,20,.08),0 1px 2px rgba(80,50,20,.04);overflow:hidden;padding:0 16px}
+#s-lang .lpRow{height:62px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 6px;background:none;border:0;font:inherit;font-size:18px;font-weight:500;color:#2B2B2B;cursor:pointer;position:relative;margin:0;min-height:0}
+#s-lang .lpRow + .lpRow{border-top:1px solid #EDE6DB}
+#s-lang .lpRow.selected .opt{font-weight:700}
+#s-lang .lpRow .check{width:24px;height:24px;visibility:hidden}
+#s-lang .lpRow.selected .check{visibility:visible}
+#s-lang .lpMore{text-align:center;font-size:12.5px;color:#A89F96;padding:12px 0 14px}
+#s-lang .lpGo{height:62px;border:0;border-radius:16px;background:#E8641B;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(232,100,27,.28);cursor:pointer;margin:0;padding:0}
+#s-lang .lpGo .m{font-size:17px;font-weight:700;line-height:22px}
+#s-lang .lpGo .sub{font-size:12.5px;font-weight:500;line-height:16px;opacity:.92}
+#s-lang .brandFoot{padding-top:14px}
+/* 设置页：清除紧跟账号卡片，最后是「关于」 */
+#s-settings #setAcct .clear-data{padding:14px 8px 2px}
+#s-settings .aboutCard{padding:4px 16px 12px}
+#s-settings .aboutRow{height:44px;display:flex;align-items:center;justify-content:space-between;font-size:16px;line-height:22px}
+#s-settings .aboutRow .ak{color:#2B2B2B;font-weight:500}
+#s-settings .aboutRow .av{color:#8A8178;font-size:15px;display:flex;align-items:center;gap:8px}
+#s-settings .aboutRow .av.withLogo{color:#5E554C;font-weight:500}
+#s-settings .aboutCopy{border-top:1px solid #EDE6DB;margin-top:4px;padding-top:10px;font-size:12px;line-height:18px;color:#A89F96}
+/* 小屏竖屏（如 375×667）：收紧间距，保证一屏放下 */
+@media (max-height:740px){
+ #s-home .hHead{height:48px;margin:2px 0}
+ #s-home .hero{padding:10px 14px;margin:2px 0}
+ #s-home .hero .motif{margin-bottom:4px}
+ #s-home .hero .motif svg{width:46px;height:30px}
+ #s-home .hero .slogan{font-size:14px;line-height:21px}
+ #s-home #newBtn.cta{height:48px;min-height:48px;margin:8px 0 0}
+ #s-home .hLabel{padding-top:10px;padding-bottom:6px}
+ #s-home .hrow{height:48px;min-height:48px}
+ #s-home .hSec2{padding-top:12px}
+ .brandFoot{padding-top:10px}
+ #s-lang .lpTop{padding:12px 0 8px}
+ #s-lang .lpLogo{width:72px;height:72px;margin-bottom:12px}
+ #s-lang .lpRow{height:54px}
+ #s-lang .lpGo{height:56px}
+ #s-cal #calGrid{grid-auto-rows:42px}
+ #s-cal .calPgHead{height:48px;margin:2px 0 4px}
+}
+/* 横屏：首页左列（口号+新拼图）右列（难度+列表），页脚一行 */
+body.orient-land #s-home{padding:0 20px max(6px, calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 4px))}
+body.orient-land #s-home .hHead{max-width:880px;height:44px;margin:2px 0}
+body.orient-land #s-home .hBody{max-width:880px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start}
+body.orient-land #s-home .hero{margin:0;padding:12px 14px}
+body.orient-land #s-home .hero .motif{margin-bottom:4px}
+body.orient-land #s-home #newBtn.cta{height:46px;min-height:46px;margin:10px 0 0}
+body.orient-land #s-home .hLabel{padding-top:0;padding-bottom:6px}
+body.orient-land #s-home .hrow{height:44px;min-height:44px}
+body.orient-land #s-home .hSec2{padding-top:10px}
+body.orient-land .brandFoot{display:flex;justify-content:center;align-items:center;gap:14px;padding-top:6px}
+body.orient-land .brandFoot .copy{margin-top:0}
+body.orient-land #s-cal{padding:0 20px 8px}
+body.orient-land #s-cal .calPgHead{max-width:880px;height:44px;margin:2px 0}
+body.orient-land #s-cal .calBody{max-width:880px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:18px;align-items:start}
+body.orient-land #s-cal .calCard{padding:8px 12px 8px}
+body.orient-land #s-cal .calHead{height:30px;margin-bottom:0}
+body.orient-land #s-cal .calWeek span{padding:1px 0}
+body.orient-land #s-cal #calGrid{grid-auto-rows:34px}
+body.orient-land #s-cal .day .num{width:28px;height:28px;font-size:14px}
+body.orient-land #s-cal .calSummary{padding-top:6px;margin-top:2px}
+body.orient-land #s-cal .dayHead{padding-top:0}
+@media (orientation:landscape) and (max-height:600px){#s-settings #setAbout{flex:0 1 calc((100% - 32px) / 3);min-width:260px}}
+body.orient-land #s-lang{flex-direction:row;align-items:center;justify-content:center;gap:32px;padding:12px 32px}
+body.orient-land #s-lang .lpTop{flex:1;padding:0}
+body.orient-land #s-lang .lpBottom{flex:1}
+body.orient-land #s-lang .lpRow{height:48px}
+body.orient-land #s-lang .lpGo{height:52px}
+body.orient-land #s-lang .lpMore{padding:6px 0 8px}
+body.orient-land #s-lang .lpLogo{width:64px;height:64px;margin-bottom:10px}
 </style></head><body>
 <div id="voice"></div>
 
@@ -438,9 +533,14 @@ body.orient-land #daySheet{max-height:85vh}
         <div class="srow"><div class="sico peach"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.2" r="3.3" stroke="#C46A3B" stroke-width="2"/><path d="M5.2 19.6c.7-3.8 3.2-5.8 6.8-5.8s6.1 2 6.8 5.8" stroke="#C46A3B" stroke-width="2" stroke-linecap="round"/></svg></div><div class="slabel" data-t="guestMode">游客模式（进度存在本机）</div></div>
         <div class="srow logout"><button class="logout-btn" type="button" id="acctIn" data-t="acctIn">登录 / 注册</button></div>
       </div>
+      <button class="clear-data" type="button" id="clearBtn" data-t="clearData">清除本机数据</button>
+    </div>
+    <div class="setSec" id="setAbout">
+      <div class="setSec-label" data-t="setAbout">关于</div>
+      <div class="setCard aboutCard"><div class="aboutRow"><span class="ak" data-t="aboutVer">版本</span><span class="av" id="aboutVer"></span></div><div class="aboutRow"><span class="ak" data-t="aboutBy">出品</span><span class="av withLogo"><svg class="mcLogo" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E8641B"/><path fill="#fff" d="M14 49V15.5h8.6L32 32.2 41.4 15.5H50V49h-7.6V30.2L32 46.2 21.6 30.2V49Z"/></svg>Minicon Ltd.</span></div><div class="aboutCopy" data-t="copyright"></div></div>
     </div>
   </div>
-  <button class="clear-data" type="button" id="clearBtn" data-t="clearData">清除本机数据</button>
+</section>
   <div id="setDim"></div>
   <div class="setSheet" id="sheetLang" role="dialog" aria-label="语言">
     <div class="sheet-handle"></div>
@@ -456,35 +556,51 @@ body.orient-land #daySheet{max-height:85vh}
     <button type="button" class="sheet-row orientBtn" data-orient="landscape"><span class="opt" data-t="orientLand">横屏</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     <button type="button" class="sheet-row orientBtn" data-orient="auto"><span class="opt" data-t="orientAuto">自动</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   </div>
-</section>
 
 <section class="screen" id="s-home">
   <div class="hHead">
     <div class="hTitle"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.7 3.8h3.4A2.05 2.05 0 1 1 10.9 3.8H14.3v3.4A2.05 2.05 0 1 0 14.3 10.9v3.3H10.9A2.05 2.05 0 1 1 7.1 14.2H3.7V10.9A2.05 2.05 0 1 0 3.7 7.2V3.8z" fill="#E8641B"/></svg></span><h1 data-t="homeTitle"></h1></div>
-    <button class="menuPill" id="setBtn" type="button" aria-label="settings"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.5" fill="#2B2B2B"/><circle cx="9" cy="9" r="1.5" fill="#2B2B2B"/><circle cx="14" cy="9" r="1.5" fill="#2B2B2B"/></svg></button>
+    <div class="hActs"><button class="langChip" id="homeLang" type="button" aria-haspopup="dialog"><span id="homeLangVal">中文</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.4L5 6.6 8 3.4" stroke="#8A8178" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="menuPill" id="setBtn" type="button" aria-label="settings"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.5" fill="#2B2B2B"/><circle cx="9" cy="9" r="1.5" fill="#2B2B2B"/><circle cx="14" cy="9" r="1.5" fill="#2B2B2B"/></svg></button></div>
   </div>
   <div class="hBody">
     <div class="hLeft">
+      <div class="hero" id="homeHero"><div class="motif"><svg width="56" height="36" viewBox="0 0 56 36" fill="none" aria-hidden="true"><path d="M22 31.2C22 31.2 5.8 19.6 5.8 12.6c0-4.3 3.3-7 7.1-6.7 2.2.2 4.1 1.7 5.6 3.9 1.5-2.2 3.4-3.7 5.6-3.9 3.8-.3 7.1 2.4 7.1 6.7 0 7-16.2 18.6-16.2 18.6z" fill="#F0B192"/><path d="M22 29.6C22 29.6 7.4 18.8 7.4 12.7c0-3.6 2.7-5.8 5.8-5.6 1.9.15 3.5 1.5 4.8 3.5l.4.6.4-.6c1.3-2 2.9-3.35 4.8-3.5 3.1-.2 5.8 2 5.8 5.6 0 6.1-14.6 16.9-14.6 16.9z" fill="#E88962"/><path d="M37.2 11.2h3.1a1.85 1.85 0 1 1 3.3 0h3.1v3.1a1.85 1.85 0 1 0 0 3.2v3.1h-3.1a1.85 1.85 0 1 1-3.3 0h-3.1v-3.1a1.85 1.85 0 1 0 0-3.2v-3.1z" fill="#E8641B" opacity=".92"/></svg></div><div class="slogan" id="homeSlogan" data-th="sloganHtml"></div></div>
       <button class="cta" id="newBtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.2v11.6M3.2 9h11.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span data-t="newPuzzle"></span></button>
+    </div>
+    <div class="hRight">
       <div class="hSec"><div class="hLabel"><span data-t="diffLabel"></span><span class="note" data-t="diffKeep"></span></div>
         <div class="hCard diffCard"><div id="homeDiff" class="diffSeg" role="tablist"></div></div></div>
-      <div class="hSec hSec2"><div class="hCard">
+      <div class="hSec hSec2"><div class="hCard" id="homeList">
         <button class="hrow" id="listBtn" type="button"><span class="hico peach"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 8.2V18a2.2 2.2 0 0 0 2.2 2.2h12.6A2.2 2.2 0 0 0 20.5 18V8.2" stroke="#E07A3D" stroke-width="2" stroke-linecap="round"/><path d="M3.5 8.2l1.8-3.4A2 2 0 0 1 7.1 3.6h3.2c.6 0 1.2.3 1.5.8L13 6.4h5.3A2.2 2.2 0 0 1 20.5 8.6" stroke="#E07A3D" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="hlabel" data-t="myPuzzles"></span><span class="hvalue"><span id="listCount">0</span><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.2 1.4L6.6 7 1.2 12.6" stroke="#C4B8AC" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <button class="hrow" id="calBtn" type="button"><span class="hico mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6.2" width="16" height="13.6" rx="2.2" stroke="#3B8A6A" stroke-width="2"/><path d="M8 4.6v3.2M16 4.6v3.2M4 10.4h16" stroke="#3B8A6A" stroke-width="2" stroke-linecap="round"/></svg></span><span class="hlabel" data-t="calRowTitle"></span><span class="hvalue"><span id="calRowVal"></span><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.2 1.4L6.6 7 1.2 12.6" stroke="#C4B8AC" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         <button class="hrow" id="howBtn" type="button"><span class="hico sky"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="#3B7CB8" stroke-width="2"/><path d="M9.7 9.3c0-1.45 1.15-2.5 2.4-2.5 1.3 0 2.4 1 2.4 2.45 0 1.15-.7 1.75-1.7 2.25-.75.4-1.05.8-1.05 1.6v.25" stroke="#3B7CB8" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.55" r="1.1" fill="#3B7CB8"/></svg></span><span class="hlabel" data-t="howShort"></span><span class="hvalue"><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.2 1.4L6.6 7 1.2 12.6" stroke="#C4B8AC" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </div></div>
     </div>
-    <div class="hRight">
-      <div class="hSec"><div class="hLabel" data-t="calTitle"></div>
-        <div class="hCard calCard" id="calCard">
-          <div class="calHead"><button class="calNav" id="calPrev" type="button" aria-label="prev"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.6 2.6L3.8 7l4.8 4.4" stroke="#2B2B2B" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="month" id="calMonth"></div><button class="calNav" id="calNext" type="button" aria-label="next"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.4 2.6L10.2 7l-4.8 4.4" stroke="#2B2B2B" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+  <div class="brandFoot"><div class="by"><svg class="mcLogo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E8641B"/><path fill="#fff" d="M14 49V15.5h8.6L32 32.2 41.4 15.5H50V49h-7.6V30.2L32 46.2 21.6 30.2V49Z"/></svg><span data-t="madeBy"></span></div><div class="copy" data-t="copyright"></div></div>
+</section>
+
+<section class="screen" id="s-cal">
+  <div class="calPgHead"><button class="back-pill" type="button" data-back="s-home"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.2 3.2L4.6 8l5.6 4.8" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="backShort">返回</span></button><h2 class="calPgTitle" data-t="calTitle"></h2></div>
+  <div class="calBody">
+    <div class="calLeft"><div class="hCard calCard" id="calCard">
+<div class="calHead"><button class="calNav" id="calPrev" type="button" aria-label="prev"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.6 2.6L3.8 7l4.8 4.4" stroke="#2B2B2B" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="month" id="calMonth"></div><button class="calNav" id="calNext" type="button" aria-label="next"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.4 2.6L10.2 7l-4.8 4.4" stroke="#2B2B2B" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <div class="calWeek" id="calWeek"></div>
           <div id="calGrid"></div>
           <div class="calSummary" id="calSummary"></div>
-        </div></div>
-    </div>
+    </div></div>
+    <div class="calRight"><div class="dayHead"><div class="dayTitle" id="dayTitle"></div><div class="daySub" id="daySub"></div></div><div class="hCard dayCard" id="dayCard"><div id="dayList"></div></div></div>
   </div>
-  <div id="calDim"></div>
-  <div id="daySheet" role="dialog" aria-label="day"><div class="sheet-handle"></div><div class="dayTitle" id="dayTitle"></div><div class="daySub" id="daySub"></div><div id="dayList"></div></div>
+</section>
+
+<section class="screen" id="s-lang">
+  <div class="lpTop"><div class="lpLogo" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 38 38" fill="none"><path d="M8.2 8.4h7.4A4.5 4.5 0 1 1 23.4 8.4H30v7.4A4.5 4.5 0 1 0 30 23.4V30h-7.4A4.5 4.5 0 1 1 15.6 30H8.2v-7.4A4.5 4.5 0 1 0 8.2 15.8V8.4z" fill="#E8641B"/></svg></div><div class="lpName" data-t="homeTitle"></div><div class="lpSlogan" data-th="sloganHtml"></div></div>
+  <div class="lpBottom">
+    <div class="hCard lpList" role="radiogroup" aria-label="Language"><button type="button" class="lpRow" role="radio" data-lang="zh"><span class="opt">简体中文</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button type="button" class="lpRow" role="radio" data-lang="en"><span class="opt">English</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button type="button" class="lpRow" role="radio" data-lang="fr"><span class="opt">Français</span><span class="check"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.4l4.6 4.5L19.5 6.8" stroke="#E8641B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+    <div class="lpMore" data-t="moreLangs"></div>
+    <button class="lpGo" id="langGo" type="button"><span class="m">继续</span><span class="sub">Continue</span></button>
+    <div class="brandFoot"><div class="by"><svg class="mcLogo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#E8641B"/><path fill="#fff" d="M14 49V15.5h8.6L32 32.2 41.4 15.5H50V49h-7.6V30.2L32 46.2 21.6 30.2V49Z"/></svg><span data-t="madeBy"></span></div><div class="copy" data-t="copyright"></div></div>
+  </div>
 </section>
 
 <section class="screen" id="s-list">
@@ -645,6 +761,10 @@ Object.assign(TXT.fr,{setSoundSec:'Son et affichage',setGeneral:'Général',setM
 Object.assign(TXT.zh,{homeTitle:'家庭照片拼图',diffLabel:'难度',diffKeep:'会一直保持',howShort:'怎么玩',calTitle:'拼图日历',calPrev:'上个月',calNext:'下个月',calWeek:['一','二','三','四','五','六','日'],calMonth:(y,m)=>`${y}年${m+1}月`,calSummary:(d,s)=>`本月玩了 ${d} 天 · 连续 ${s} 天`,dayTitle:(m,d,w)=>`${m+1}月${d}日 · ${['周日','周一','周二','周三','周四','周五','周六'][w]}`,daySub:n=>`完成 ${n} 个拼图`,dayDetail:(lv,n)=>`${lv} ${n}块`,dayDur:s=>`用时 ${s}`});
 Object.assign(TXT.en,{homeTitle:'Family Photo Puzzle',diffLabel:'Difficulty',diffKeep:'Stays selected',howShort:'How to play',calTitle:'Puzzle calendar',calPrev:'Previous month',calNext:'Next month',calWeek:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],calMonth:(y,m)=>`${['January','February','March','April','May','June','July','August','September','October','November','December'][m]} ${y}`,calSummary:(d,s)=>`Played ${d} ${d===1?'day':'days'} this month · ${s}-day streak`,dayTitle:(m,d,w)=>`${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][w]}, ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m]} ${d}`,daySub:n=>`${n} ${n===1?'puzzle':'puzzles'} completed`,dayDetail:(lv,n)=>`${lv} ${n} pcs`,dayDur:s=>`Time ${s}`});
 Object.assign(TXT.fr,{homeTitle:'Family Photo Puzzle',diffLabel:'Difficulté',diffKeep:'Toujours mémorisée',howShort:'Comment jouer',calTitle:'Calendrier des puzzles',calPrev:'Mois précédent',calNext:'Mois suivant',calWeek:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],calMonth:(y,m)=>`${['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][m]} ${y}`,calSummary:(d,s)=>`${d} ${d>1?'jours joués':'jour joué'} ce mois · série de ${s} ${s>1?'jours':'jour'}`,dayTitle:(m,d,w)=>`${['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'][w]} ${d} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m]}`,daySub:n=>`${n} ${n>1?'puzzles terminés':'puzzle terminé'}`,dayDetail:(lv,n)=>`${lv} ${n} pièces`,dayDur:s=>`Durée ${s}`});
+Object.assign(TXT.zh,{sloganHtml:'真爱相伴，<em>拼出一个美好的未来</em>',calRowTitle:'拼图日历',calRow:(d,s)=>`本月 ${d} 天 · 连续 ${s} 天`,calSummary:(d,s)=>`本月 ${d} 天 · 连续 ${s} 天`,dayNone:'这天还没有完成拼图',madeBy:'由 Minicon Ltd. 出品',copyright:'© 2026 Minicon Ltd. 版权所有',moreLangs:'更多语言即将推出',setAbout:'关于',aboutVer:'版本',aboutBy:'出品',langChip:'语言'});
+Object.assign(TXT.en,{sloganHtml:'With love beside you, <em>piece together a beautiful future.</em>',calRowTitle:'Puzzle calendar',calRow:(d,s)=>`${d} ${d===1?'day':'days'} · ${s} in a row`,calSummary:(d,s)=>`${d} ${d===1?'day':'days'} this month · ${s}-day streak`,dayNone:'No puzzles completed this day',madeBy:'Made by Minicon Ltd.',copyright:'© 2026 Minicon Ltd. All rights reserved.',moreLangs:'More languages coming soon',setAbout:'About',aboutVer:'Version',aboutBy:'Made by',langChip:'Language'});
+Object.assign(TXT.fr,{sloganHtml:'L’amour à vos côtés, <em>assemblons un bel avenir.</em>',calRowTitle:'Calendrier',calRow:(d,s)=>`${d} j · série ${s}`,calSummary:(d,s)=>`${d} ${d>1?'jours':'jour'} ce mois · série de ${s} ${s>1?'jours':'jour'}`,dayNone:'Aucun puzzle terminé ce jour-là',madeBy:'Une création de Minicon Ltd.',copyright:'© 2026 Minicon Ltd. Tous droits réservés.',moreLangs:'D’autres langues arrivent bientôt',setAbout:'À propos',aboutVer:'Version',aboutBy:'Création',langChip:'Langue'});
+const APP_VER='V1.24';
 let LANG=localStorage.getItem('pz_lang');if(!TXT[LANG])LANG='zh'; // V1.12 默认简体中文
 const t=k=>TXT[LANG][k],V=k=>TXT[LANG].v[k];
 function applyLang(){document.documentElement.lang={zh:'zh-CN',en:'en',fr:'fr'}[LANG];document.title=t('title').replace('🧩 ','');
@@ -681,7 +801,7 @@ function onTap(el,fn){let down=null;el.addEventListener('pointerdown',e=>{down={
  el.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const m=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(m<25){lastTap=Date.now();fn(e)}});
  el.addEventListener('click',e=>fn(e))}
 let lastTap=0;addEventListener('click',e=>{if(e.isTrusted&&Date.now()-lastTap<650){e.preventDefault();e.stopPropagation()}},true); // 吞掉 pointerup 之后浏览器补发的“幽灵点击” // 键盘 / 读屏触发
-function go(id,v){try{closeDay()}catch(e){}if(isShareMode()&&id!=='s-play'&&id!=='s-share-end')id='s-share-end';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);if(v)say(v);if(id==='s-home'||id==='s-list')renderList();if(id==='s-home'){try{calJump();renderCal()}catch(e){}}if(id==='s-play')requestAnimationFrame(layout)}
+function go(id,v){try{closeDay()}catch(e){}if(isShareMode()&&id!=='s-play'&&id!=='s-share-end')id='s-share-end';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);if(v)say(v);if(id==='s-home'||id==='s-list')renderList();if(id==='s-home'){try{calJump();renderCal()}catch(e){}}if(id==='s-cal'){try{calJump();calSel=null;renderCal()}catch(e){}}if(id==='s-play')requestAnimationFrame(layout)}
 document.querySelectorAll('[data-back]').forEach(b=>onTap(b,()=>go(b.dataset.back)));
 document.querySelectorAll('.langChips button').forEach(b=>onTap(b,()=>{LANG=b.dataset.lang;localStorage.setItem('pz_lang',LANG);applyLang()}));
 onTap($('musicBtn'),toggleMusic);
@@ -866,7 +986,7 @@ function buildHomeDiff(){const box=$('homeDiff');if(!box)return;box.innerHTML=''
 let showThumb=localStorage.getItem('pz_thumb')!=='off',showHint=localStorage.getItem('pz_hint')!=='off';
 function setToggles(){setSwitch('togThumb',showThumb);setSwitch('togHint',showHint);
  $('thumb').style.display=showThumb?'':'none';$('hintBtn').style.display=showHint?'':'none'}
-function syncSettingsUi(){const lv=$('langVal');if(lv)lv.textContent=({zh:'中文',en:'EN',fr:'FR'}[LANG]||'中文');const ov=$('orientVal');if(ov)ov.textContent=t({portrait:'orientPort',landscape:'orientLand',auto:'orientAuto'}[orientPref()]||'orientPort');
+function syncSettingsUi(){const lv=$('langVal');if(lv)lv.textContent=({zh:'中文',en:'EN',fr:'FR'}[LANG]||'中文');const hl=$('homeLangVal');if(hl)hl.textContent=({zh:'中文',en:'EN',fr:'FR'}[LANG]||'中文');const hb=$('homeLang');if(hb)hb.setAttribute('aria-label',t('langChip'));const av=$('aboutVer');if(av)av.textContent=APP_VER;const ov=$('orientVal');if(ov)ov.textContent=t({portrait:'orientPort',landscape:'orientLand',auto:'orientAuto'}[orientPref()]||'orientPort');
  document.querySelectorAll('#sheetLang .sheet-row').forEach(r=>r.classList.toggle('selected',r.dataset.lang===LANG));
  document.querySelectorAll('#sheetOrient .sheet-row').forEach(r=>r.classList.toggle('selected',r.dataset.orient===orientPref()));
  setToggles();setMusicBtns();setSwitch('voiceBtn',voiceOn)}
@@ -1031,7 +1151,7 @@ if($('exitBtn'))onTap($('exitBtn'),()=>{try{if(CUR&&$('s-play').classList.contai
  go('s-bye');try{window.close()}catch(e){}});
 onTap($('byeBack'),()=>{exited=false;go('s-home');resumeAudio()});
 // ===== V1.12 开屏 / 设置 =====
-function enterHome(){if(isShareMode()){if($('s-play')&&$('s-play').classList.contains('on'))return;goShareEnd();return}sessionStorage.setItem('pz_entered','1');go('s-home');if(!localStorage.getItem('pz_tut'))tutOpen()}
+function enterHome(){if(isShareMode()){if($('s-play')&&$('s-play').classList.contains('on'))return;goShareEnd();return}if(!langChosen()){showLangPick('home');return}sessionStorage.setItem('pz_entered','1');go('s-home');if(!localStorage.getItem('pz_tut'))tutOpen()}
 window.enterHome=enterHome;
 onTap($('entryGuest'),()=>{sessionStorage.setItem('pz_entry','guest');enterHome()});
 onTap($('setBtn'),()=>{syncSettingsUi();go('s-settings')});
@@ -1041,9 +1161,19 @@ onTap($('setDim'),closeSheet);onTap($('wallBtn'),()=>{if(window.pzFb&&window.pzF
 document.querySelectorAll('#sheetLang .sheet-row').forEach(b=>onTap(b,()=>{LANG=b.dataset.lang;localStorage.setItem('pz_lang',LANG);applyLang();closeSheet()}));
 if($('acctIn'))onTap($('acctIn'),()=>{try{sessionStorage.removeItem('pz_entered')}catch(e){}go('s-entry')});
 onTap($('clearYes'),async()=>{const all=await dbAll();for(const p of all)await dbDel(p.id);Object.keys(localStorage).filter(k=>/^pz_(tut|trial)/.test(k)||k.startsWith(ownerKey('best_g'))||k.startsWith(ownerKey('best_s'))).forEach(k=>localStorage.removeItem(k));CUR=null;try{localStorage.removeItem(playsKeyFor(curOwner()))}catch(e){}$('clearBox').classList.remove('on');renderList();go('s-home')});
+// ===== V1.24 第一次打开：先选语言（选过就不再出现；分享模式完全跳过）=====
+function langChosen(){try{return localStorage.getItem('pz_lang_chosen')==='1'||!!localStorage.getItem('pz_lang')}catch(e){return true}}
+function sysLang(){let l='';try{l=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase()}catch(e){}return /^zh/.test(l)?'zh':/^fr/.test(l)?'fr':/^en/.test(l)?'en':'zh'}
+let LP_NEXT='entry';
+function paintLangPick(){document.querySelectorAll('#s-lang .lpRow').forEach(r=>{const on=r.dataset.lang===LANG;r.classList.toggle('selected',on);r.setAttribute('aria-checked',on?'true':'false')})}
+function showLangPick(next){if(isShareMode())return;LP_NEXT=next||'entry';LANG=sysLang();applyLang();go('s-lang');paintLangPick()}
+document.querySelectorAll('#s-lang .lpRow').forEach(r=>onTap(r,()=>{LANG=r.dataset.lang;applyLang();paintLangPick()}));
+onTap($('langGo'),()=>{try{localStorage.setItem('pz_lang',LANG);localStorage.setItem('pz_lang_chosen','1')}catch(e){}applyLang();
+ if(LP_NEXT==='home'||(window.pzCloud&&window.pzCloud.user))enterHome();else go('s-entry')});
+window.pzLangPick={show:showLangPick,chosen:langChosen,sys:sysLang};
 // ===== V1.23 拼图日历：每完成一个拼图记一条（日期时间、难度、块数、用时）=====
 // 游客/各账号分开存（pz_guest_plays / pz_u_<uid>_plays）；登录用户另由 cloud.js 同步到 users/{uid}/plays。分享模式（朋友送的）完全不记录。
-var CAL_MAX=3000,calY=null,calM=null;
+var CAL_MAX=3000,calY=null,calM=null,calSel=null;
 function playsKeyFor(o){return 'pz_'+(o&&o!=='guest'?'u_'+o:'guest')+'_plays'}
 function curOwner(){return OWNER||'guest'}
 function loadPlaysFor(o){try{const a=JSON.parse(localStorage.getItem(playsKeyFor(o))||'[]');return Array.isArray(a)?a.filter(r=>r&&r.ts>0&&GRID[r.n]):[]}catch(e){return[]}}
@@ -1067,25 +1197,29 @@ function renderCal(){const grid=$('calGrid');if(!grid)return;if(calY==null)calJu
  const wk=$('calWeek');wk.innerHTML='';t('calWeek').forEach(w=>{const s=document.createElement('span');s.textContent=w;wk.appendChild(s)});
  grid.innerHTML='';const first=new Date(calY,calM,1),lead=(first.getDay()+6)%7,dim=new Date(calY,calM+1,0).getDate();
  const cell=(date,out)=>{const k=dayKey(date),has=!!byDay[k];const el=document.createElement(has?'button':'div');if(has)el.type='button';
-  el.className='day'+(out?' out':'')+(has?' played':'')+(date>today?' future':'')+(date.getTime()===today.getTime()?' today':'');el.dataset.k=k;el.dataset.d=date.getDate();
+  el.className='day'+(out?' out':'')+(has?' played':'')+(date>today?' future':'')+(date.getTime()===today.getTime()?' today':'')+(k===(calSel||dayKey(today))?' sel':'');if(has)el.setAttribute('aria-pressed',k===(calSel||dayKey(today))?'true':'false');el.dataset.k=k;el.dataset.d=date.getDate();
   el.innerHTML='<span class="num">'+date.getDate()+'</span>';if(has)onTap(el,()=>openDay(k));grid.appendChild(el)};
  for(let i=lead;i>0;i--)cell(new Date(calY,calM,1-i),true);
  for(let d=1;d<=dim;d++)cell(new Date(calY,calM,d),false);
  const rest=(7-((lead+dim)%7))%7;for(let i=0;i<rest;i++){const e=document.createElement('div');e.className='day blank';grid.appendChild(e)}
- $('calSummary').textContent=t('calSummary')(monthDaysPlayed(byDay,calY,calM),calStreak(byDay,now))}
+ $('calSummary').textContent=t('calSummary')(monthDaysPlayed(byDay,calY,calM),calStreak(byDay,now));
+ const rv=$('calRowVal');if(rv)rv.textContent=t('calRow')(monthDaysPlayed(byDay,now.getFullYear(),now.getMonth()),calStreak(byDay,now));
+ renderDay(byDay,calSel||dayKey(today))}
 function pad2(n){return String(n).padStart(2,'0')}
-function openDay(k){const rows=(playsByDay(loadPlays())[k]||[]).slice().sort((a,b)=>b.ts-a.ts);if(!rows.length)return;const d0=new Date(rows[0].ts);
- $('dayTitle').textContent=t('dayTitle')(d0.getMonth(),d0.getDate(),d0.getDay());$('daySub').textContent=t('daySub')(rows.length);
- const L=$('dayList');L.innerHTML='';rows.forEach(r=>{const d=new Date(r.ts),s=Math.max(1,Math.round((r.ms||0)/1000));const row=document.createElement('div');row.className='dayRow';
+// V1.24：选中那天的记录直接列在日历下面（默认今天），不再弹底部框
+function renderDay(byDay,k){const L=$('dayList');if(!L)return;const rows=((byDay||playsByDay(loadPlays()))[k]||[]).slice().sort((a,b)=>b.ts-a.ts);const p=k.split('-').map(Number),d0=new Date(p[0],p[1]-1,p[2]);
+ $('dayTitle').textContent=t('dayTitle')(d0.getMonth(),d0.getDate(),d0.getDay());$('daySub').textContent=rows.length?t('daySub')(rows.length):t('dayNone');
+ L.innerHTML='';rows.forEach(r=>{const d=new Date(r.ts),s=Math.max(1,Math.round((r.ms||0)/1000));const row=document.createElement('div');row.className='dayRow';
   row.innerHTML='<div class="when"></div><div class="detail"></div><div class="dur"></div>';row.children[0].textContent=pad2(d.getHours())+':'+pad2(d.getMinutes());row.children[1].textContent=t('dayDetail')(levelName(r.n),r.n);row.children[2].textContent=t('dayDur')(pad2(Math.floor(s/60))+':'+pad2(s%60));L.appendChild(row)});
- $('calDim').classList.add('on');$('daySheet').classList.add('on')}
-function closeDay(){const a=$('calDim'),b=$('daySheet');if(a)a.classList.remove('on');if(b)b.classList.remove('on')}
-onTap($('calPrev'),()=>calMove(-1));onTap($('calNext'),()=>calMove(1));onTap($('calDim'),closeDay);
+ const c=$('dayCard');if(c)c.hidden=!rows.length}
+function openDay(k){if(!(playsByDay(loadPlays())[k]||[]).length)return;calSel=k;renderCal()}
+function closeDay(){}
+onTap($('calPrev'),()=>calMove(-1));onTap($('calNext'),()=>calMove(1));onTap($('calBtn'),()=>go('s-cal'));onTap($('homeLang'),()=>openSheet('lang'));
 window.addEventListener('pz-owner',()=>{try{renderCal()}catch(e){}});window.addEventListener('pz-plays-sync',()=>{try{renderCal()}catch(e){}});
-window.pzCal={streak:calStreak,render:renderCal,move:calMove,jump:calJump,open:openDay,close:closeDay,byDay:playsByDay,state:()=>({y:calY,m:calM})};
+window.pzCal={streak:calStreak,render:renderCal,move:calMove,jump:calJump,open:openDay,close:closeDay,byDay:playsByDay,state:()=>({y:calY,m:calM,sel:calSel})};
 setMusicBtns();applyLang();
 document.querySelectorAll('.orientBtn').forEach(b=>onTap(b,()=>{localStorage.setItem('pz_orient',b.dataset.orient);applyOrient();syncSettingsUi();closeSheet()}));
 applyOrient();
-if(!isShareMode()&&sessionStorage.getItem('pz_entered'))enterHome(); // 本次已进过 → 刷新不再回开屏（分享模式不进首页）
+if(!isShareMode()){if(!langChosen())showLangPick(sessionStorage.getItem('pz_entered')?'home':'entry');else if(sessionStorage.getItem('pz_entered'))enterHome()} // 本次已进过 → 刷新不再回开屏（分享模式不进首页，也不出选语言页）
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
