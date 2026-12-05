@@ -1,0 +1,5 @@
+consent/tests/node_modules
+consent/tests/test-results/
+consent/tests/firebase.emulator.json
+consent/tests/*.log
+consent/tests/_rules_under_test.rules

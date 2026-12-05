@@ -1,0 +1,139 @@
+rules_version = '2';
+// ⚠ 草案（consent-gate 分支）：= 现有 firebase/firestore.rules + consentLogs 一段。**尚未部署**。
+// 部署前：Amy 审阅 → 把 consentLogs 一段合并进线上规则（firebase deploy --only firestore:rules，需要 Amy 同意）。
+// Family Photo Puzzle — Admin V1 草稿规则（本机已更新；线上需发布时 deploy）
+// 管理员邮箱写死在 isAdmin()；与 firebase-config.js 的 ADMIN_EMAILS 保持同步。
+// Assumed models:
+//   users/{uid}: { uid, email, displayName, locale, createdAt, updatedAt, best_g*, lastLoginAt? }
+//   progress/{userId_puzzleId}: { userId, puzzleId, n, pos, correct, playMs, done, bestMs, updatedAt, ... }
+//   feedback/{id}: { kind: rating|ask|hidden_rating|hidden_ask, stars, text, displayName, n, grid, ms, lang, createdAt,
+//                    reply?, replyAt?, hidden?, hiddenAt? }  — 无 uid/邮箱
+//   shares/{token}: { img, grid, labels, createdAt, expiresAt, deleteAt }
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    // 管理员：仅 Amy 的登录邮箱。新增管理员时改这里 + firebase-config.js ADMIN_EMAILS。
+    // 注：邮箱密码账号未必 email_verified；以邮箱白名单为准（不开放自助升权）。
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email in ['amycai1973@gmail.com'];
+    }
+    function feedbackPublicKind() {
+      return resource.data.kind in ['rating', 'ask'];
+    }
+    function feedbackModKind() {
+      return request.resource.data.kind in ['rating', 'ask', 'hidden_rating', 'hidden_ask'];
+    }
+
+    match /{document=**} { allow read, write: if false; }
+
+    match /users/{uid} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+      // Admin V1 总览：数注册用户 / 近7日有云端活动
+      allow read: if isAdmin();
+    }
+    // V1.23-prod：拼图日历完成记录。仅本人可读/建/删；只能新建不能改；字段限 ts/n/ms/steps。不含照片、姓名、邮箱。管理员不开放。
+    match /users/{uid}/plays/{playId} {
+      allow read, delete: if isSignedIn() && request.auth.uid == uid;
+      allow create: if isSignedIn() && request.auth.uid == uid
+        && playId == string(request.resource.data.ts)
+        && request.resource.data.keys().hasOnly(['ts', 'n', 'ms', 'steps'])
+        && request.resource.data.keys().hasAll(['ts', 'n', 'ms'])
+        && request.resource.data.ts is int
+        && request.resource.data.n in [6, 12, 20, 30, 48]
+        && request.resource.data.ms is int && request.resource.data.ms >= 0 && request.resource.data.ms < 86400000
+        && (!('steps' in request.resource.data) || (request.resource.data.steps is int && request.resource.data.steps >= 0 && request.resource.data.steps < 100000));
+      allow update: if false;
+    }
+    // ===== 同意日志（法律合规 · 同意弹窗）— 草案，未部署 =====
+    // consentLogs/{autoId}：只追加。登录用户只能“创建自己的”记录并读取自己的；任何人（含本人、管理员）都不能 update/delete。
+    // 游客没有 uid（App 目前不用匿名登录），游客日志只存本机，登录后由 App 用账号 uid 补传（syncedLate=true）。
+    // 字段白名单 + 类型检查；createdAt 必须等于服务器时间（serverTimestamp）。
+    function consentEnum(v, allowed) { return v is string && v in allowed; }
+    function consentStr(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    match /consentLogs/{logId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'consentId', 'policyVersion', 'privacyVersion', 'termsVersion', 'loginMethod',
+                                                  'deviceType', 'os', 'browser', 'agedOver15', 'lang', 'clientTime', 'createdAt', 'syncedLate'])
+        && request.resource.data.keys().hasAll(['uid', 'consentId', 'policyVersion', 'privacyVersion', 'termsVersion', 'loginMethod',
+                                                 'deviceType', 'os', 'browser', 'agedOver15', 'lang', 'clientTime', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && consentStr(request.resource.data.consentId, 64)
+        && consentStr(request.resource.data.policyVersion, 64)
+        && consentStr(request.resource.data.privacyVersion, 64)
+        && consentStr(request.resource.data.termsVersion, 64)
+        && consentEnum(request.resource.data.loginMethod, ['guest', 'google', 'microsoft', 'apple', 'email'])
+        && consentEnum(request.resource.data.deviceType, ['mobile', 'tablet', 'desktop'])
+        && consentEnum(request.resource.data.os, ['ios', 'android', 'windows', 'macos', 'linux', 'chromeos', 'other'])
+        && consentEnum(request.resource.data.browser, ['chrome', 'safari', 'firefox', 'edge', 'samsung', 'webview', 'other'])
+        && request.resource.data.agedOver15 == true
+        && consentEnum(request.resource.data.lang, ['zh', 'en'])
+        && consentStr(request.resource.data.clientTime, 40)
+        && request.resource.data.createdAt == request.time
+        && (!('syncedLate' in request.resource.data) || request.resource.data.syncedLate == true);
+      allow update, delete: if false;
+    }
+
+    match /progress/{docId} {
+      allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isAdmin();
+    }
+    match /levels/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // V1.18：旧 trials 链接已停用。不再允许任何人 get，避免旧文档若含 createdBy 等字段被猜到 token 后读出。
+    // 发布时请同时在 Firebase Console 确认 shares 集合的 deleteAt 已打开 TTL 策略。
+    match /trials/{token} {
+      allow get, list: if isAdmin();
+      allow write: if false;
+    }
+
+    // V1.19-prod：保存上限配置（config/limits）公开只读，仅管理员可写。V1.20 发布：已准备 deploy。公开 get；仅管理员可写。请同时确认 shares.deleteAt 的 TTL。
+    match /config/limits {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+    match /shares/{token} {
+      allow get: if resource.data.expiresAt > request.time.toMillis() || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(['img','grid','labels','createdAt','expiresAt','deleteAt'])
+        && request.resource.data.deleteAt is timestamp
+        && request.resource.data.img is string && request.resource.data.img.size() < 900000
+        && request.resource.data.img.matches('^data:image/jpeg;base64,.*')
+        && request.resource.data.grid in [6,12,20,30,48]
+        && request.resource.data.labels is string && request.resource.data.labels.size() <= 110
+        && request.resource.data.createdAt is int
+        && request.resource.data.expiresAt is int && request.resource.data.expiresAt <= request.time.toMillis() + 7*86400000 + 600000;
+    }
+    // 反馈墙：公开只读 rating|ask；软隐藏改 kind→hidden_*（公开查询自然看不到）
+    // 回复/隐藏/删除：仅管理员（或 Firebase Console）
+    match /feedback/{id} {
+      allow read: if isAdmin() || feedbackPublicKind();
+      allow create: if request.resource.data.keys().hasOnly(['stars','text','displayName','kind','n','grid','ms','lang','createdAt'])
+        && request.resource.data.kind in ['rating', 'ask']
+        && request.resource.data.stars is int && request.resource.data.stars >= 0 && request.resource.data.stars <= 5
+        && (request.resource.data.kind == 'ask' || request.resource.data.stars >= 1)
+        && request.resource.data.text is string && request.resource.data.text.size() <= 200
+        && (request.resource.data.kind == 'rating' || request.resource.data.text.size() >= 2)
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 20
+        && request.resource.data.createdAt is int;
+      allow update: if isAdmin()
+        && feedbackModKind()
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['reply', 'replyAt', 'kind', 'hidden', 'hiddenAt'])
+        && (!('reply' in request.resource.data) || (request.resource.data.reply is string && request.resource.data.reply.size() <= 500))
+        && (!('replyAt' in request.resource.data) || request.resource.data.replyAt is int)
+        && (!('hidden' in request.resource.data) || request.resource.data.hidden is bool)
+        && (!('hiddenAt' in request.resource.data) || request.resource.data.hiddenAt is int);
+      allow delete: if isAdmin();
+    }
+  }
+}

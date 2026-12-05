@@ -1,0 +1,19 @@
+{
+  "name": "photo-puzzle-consent-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "同意页 + 政策页自测（Playwright + Firestore 模拟器规则测试）。只连本机，不碰线上。",
+  "scripts": {
+    "test:ui": "node ui.test.mjs",
+    "test:rules": "node rules.test.mjs",
+    "test:fidelity": "node fidelity.test.mjs",
+    "test": "node ui.test.mjs && node fidelity.test.mjs && bash run-rules.sh"
+  },
+  "dependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.4.0",
+    "firebase-tools": "^15.38.1",
+    "playwright": "1.65"
+  }
+}
