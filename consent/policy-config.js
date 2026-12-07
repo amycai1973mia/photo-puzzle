@@ -5,8 +5,7 @@
  * 规则：隐私政策或使用条款任何一处文字改动，都必须改 POLICY_VERSION；
  *       版本号和已保存的 accepted.policyVersion 不同时，同意页会重新弹出。
  *
- * 状态：草案。Notion「法律合规」页没有给出版本号和生效日期，下面的值是占位，
- *       标记 待确认，需要 Amy / 律师定稿后再改。
+ * 状态：2026-12-06 Amy 批准上线（版本 2026-12-06.1，生效日 2026-12-06）。
  *
  * 这是一个普通脚本（不是 ES 模块），这样 index.html、政策网页、Node 测试都能直接加载。
  */
@@ -14,17 +13,17 @@
   'use strict';
   var CFG = {
     // ★ 唯一触发“重新弹出同意页”的常量。格式随意，只比较是否相等。
-    POLICY_VERSION: '2026-12-05-draft.1',
+    POLICY_VERSION: '2026-12-06.1',
     // 下面两个只做记录和展示（写进同意日志），不单独触发弹窗。
-    PRIVACY_VERSION: '2026-12-05-draft.1',
-    TERMS_VERSION: '2026-12-05-draft.1',
+    PRIVACY_VERSION: '2026-12-06.1',
+    TERMS_VERSION: '2026-12-06.1',
 
     DRAFT_DATE: '2026-12-05',          // 草案日期：Notion「法律合规」页最后编辑日
-    EFFECTIVE_DATE: null,              // 生效日期：待确认（Notion 未给出）。定稿后填 'YYYY-MM-DD'
-    IS_DRAFT: true,                    // true 时政策网页和同意页显示“待审草案”提示；律师定稿后改 false
+    EFFECTIVE_DATE: '2026-12-06',      // 生效日期（Amy 2026-12-06 批准上线）
+    IS_DRAFT: false,                   // true 时政策网页和同意页显示“待审草案”提示（现已上线，false）
 
     PUBLISHER: 'Minicome Ltd.',
-    CONTACT_EMAIL: 'amycai1973@gmail.com', // 来自 Notion 隐私政策“用户权利/申请途径”
+    CONTACT_EMAIL: 'amycai1973@gmail.com', // 来自 Notion 隐私政策“用户权利/申请途径”（个人 Gmail，是否改公司邮箱待 Amy 决定）
     MIN_AGE: 15,
 
     // 相对 index.html 的路径（政策网页里用 ../ 回到 App）

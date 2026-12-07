@@ -1,5 +1,5 @@
 // consentLogs Firestore 规则测试 —— 只连本机模拟器（project demo-consent-test），不碰线上。
-// 运行：bash run-rules.sh（会用 firebase emulators:exec 起模拟器，规则文件 = firebase/firestore.rules.consent-draft）
+// 运行：bash run-rules.sh（会用 firebase emulators:exec 起模拟器，规则文件 = firebase/firestore.rules）
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import { collection, doc, addDoc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, query, where, limit, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { createRequire } from 'node:module';
@@ -18,7 +18,7 @@ const core = require('../consent-core.js');
 core.saveAcceptance('zh');
 const mk = (uid, method = 'google', extra = {}) => ({ ...core.buildRecord({ uid, loginMethod: method }), ...extra });
 
-const rules = readFileSync(join(HERE, '../../firebase/firestore.rules.consent-draft'), 'utf8');
+const rules = readFileSync(join(HERE, '../../firebase/firestore.rules'), 'utf8');
 const env = await initializeTestEnvironment({ projectId: 'demo-consent-test', firestore: { rules, host: process.env.FIRESTORE_EMULATOR_HOST?.split(':')[0] || '127.0.0.1', port: +(process.env.FIRESTORE_EMULATOR_HOST?.split(':')[1] || 8080) } });
 const alice = env.authenticatedContext('alice', { email: 'alice@example.com' }).firestore();
 const bob = env.authenticatedContext('bob', { email: 'bob@example.com' }).firestore();

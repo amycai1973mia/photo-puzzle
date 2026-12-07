@@ -46,6 +46,36 @@ service cloud.firestore {
         && (!('steps' in request.resource.data) || (request.resource.data.steps is int && request.resource.data.steps >= 0 && request.resource.data.steps < 100000));
       allow update: if false;
     }
+    // ===== 同意日志（法律合规 · 同意弹窗）— 2026-12-06 上线 =====
+    // consentLogs/{autoId}：只追加。登录用户只能“创建自己的”记录并读取自己的；任何人（含本人、管理员）都不能 update/delete。
+    // 游客没有 uid（App 目前不用匿名登录），游客日志只存本机，登录后由 App 用账号 uid 补传（syncedLate=true）。
+    // 字段白名单 + 类型检查；createdAt 必须等于服务器时间（serverTimestamp）。
+    function consentEnum(v, allowed) { return v is string && v in allowed; }
+    function consentStr(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    match /consentLogs/{logId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'consentId', 'policyVersion', 'privacyVersion', 'termsVersion', 'loginMethod',
+                                                  'deviceType', 'os', 'browser', 'agedOver15', 'lang', 'clientTime', 'createdAt', 'syncedLate'])
+        && request.resource.data.keys().hasAll(['uid', 'consentId', 'policyVersion', 'privacyVersion', 'termsVersion', 'loginMethod',
+                                                 'deviceType', 'os', 'browser', 'agedOver15', 'lang', 'clientTime', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && consentStr(request.resource.data.consentId, 64)
+        && consentStr(request.resource.data.policyVersion, 64)
+        && consentStr(request.resource.data.privacyVersion, 64)
+        && consentStr(request.resource.data.termsVersion, 64)
+        && consentEnum(request.resource.data.loginMethod, ['guest', 'google', 'microsoft', 'apple', 'email'])
+        && consentEnum(request.resource.data.deviceType, ['mobile', 'tablet', 'desktop'])
+        && consentEnum(request.resource.data.os, ['ios', 'android', 'windows', 'macos', 'linux', 'chromeos', 'other'])
+        && consentEnum(request.resource.data.browser, ['chrome', 'safari', 'firefox', 'edge', 'samsung', 'webview', 'other'])
+        && request.resource.data.agedOver15 == true
+        && consentEnum(request.resource.data.lang, ['zh', 'en'])
+        && consentStr(request.resource.data.clientTime, 40)
+        && request.resource.data.createdAt == request.time
+        && (!('syncedLate' in request.resource.data) || request.resource.data.syncedLate == true);
+      allow update, delete: if false;
+    }
+
     match /progress/{docId} {
       allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
       allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;

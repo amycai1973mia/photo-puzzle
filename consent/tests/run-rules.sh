@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")"
 JAVA_DIR=$(ls -d /workspace/photo-puzzle-consent/tools/jdk-*-jre 2>/dev/null | head -1)
 [ -n "$JAVA_DIR" ] && export PATH="$JAVA_DIR/bin:$PATH"
-cp ../../firebase/firestore.rules.consent-draft ./_rules_under_test.rules   # firebase-tools 要求规则文件在工程目录内（副本已 gitignore）
+cp ../../firebase/firestore.rules ./_rules_under_test.rules   # firebase-tools 要求规则文件在工程目录内（副本已 gitignore）
 cat > firebase.emulator.json <<J
 {"firestore":{"rules":"_rules_under_test.rules"},"emulators":{"firestore":{"host":"127.0.0.1","port":8181},"ui":{"enabled":false}}}
 J

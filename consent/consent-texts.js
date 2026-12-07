@@ -21,7 +21,7 @@
       ageTitle: '年龄确认',
       ageLabel: '我确认我已年满 15 岁',
       ageNote: '15 岁以下儿童不得独立使用本 App；家长/监护人须为 15 岁以下儿童创建并管理账户。虚假声明由用户自行承担责任。',
-      promisesTitle: '三条核心承诺（待确认）',
+      promisesTitle: '三条核心承诺',
       promises: [
         '不出售、不出租您的数据给第三方。',
         '不收集精确地理位置、通讯录、其他 App 列表。',
@@ -65,7 +65,7 @@
       ageTitle: 'Age confirmation',
       ageLabel: 'I confirm that I am 15 years of age or older',
       ageNote: 'Children under 15 may not use this App on their own; a parent/guardian must create and manage the account for a child under 15. A false declaration is the user\u2019s own responsibility.',
-      promisesTitle: 'Three core promises (to be confirmed)',
+      promisesTitle: 'Three core promises',
       promises: [
         'We do not sell or rent your data to third parties.',
         'We do not collect precise geolocation, contacts, or the list of other apps.',

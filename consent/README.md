@@ -1,7 +1,15 @@
-# 同意页（Consent Gate）+ 隐私政策 / 使用条款网页 —— 草案
+# 同意页（Consent Gate）+ 隐私政策 / 使用条款网页
 
-> **状态：草案，未部署。** 分支 `consent-gate`（只有本地提交，没有推送）。文字来自 Notion「APP 项目 / 家庭拼图 / Family Photo Puzzle / 法律合规」页（2026-12-05 23:08 UTC 版本，页面本身标注「待审草案，尚未经法律专业审查」）。上架前必须由律师审定。
+> **状态：2026-12-06 Amy 批准上线（「上线吧」）。** 政策版本 `2026-12-06.1`，生效日 2026-12-06。`consentLogs` Firestore 规则已部署到 `amycai-photo-puzzle-1`（只在原线上规则上新增 consentLogs 一段，其余规则一字未改）。
+> 文字来自 Notion「APP 项目 / 家庭拼图 / Family Photo Puzzle / 法律合规」页第三、四节。**尚未经律师审定**，政策页保持 `noindex`。
 > 发行商：Minicome Ltd.
+>
+> 上线时对 Notion 原文的有意修改（只去内部措辞或与 App 现状不符处，没有新增承诺）：
+> ① 「云端数据库：Supabase 或 Firestore…最终选型待定」→「云端数据库：Firestore（加拿大区域）」；
+> ② 删除「照片头像：是否上传云端待定」（App 没有头像功能）；
+> ③ 「密码 bcrypt 哈希」→「密码经哈希处理」（App 只用 Google 登录，没有自建密码）；
+> ④ 去掉草案提示、草案日期，生效日期填 2026-12-06，去掉同意页“三条核心承诺（待确认）”的“待确认”。
+> 下面第 6、7 节是历史记录：其中仍未决的事项以 Amy 的决定为准。
 
 ## 1. 文件结构
 
@@ -19,7 +27,7 @@ consent/
   tests/                           自测脚本（ui / rules / fidelity）
 privacy/index.html                 隐私政策（中英双语）→ puzzle.minicome.com/privacy
 terms/index.html                   使用条款（中英双语）→ puzzle.minicome.com/terms
-firebase/firestore.rules.consent-draft   ★ 草案规则 = 现有 firestore.rules + consentLogs 一段（未部署，原 firestore.rules 没动）
+firebase/firestore.rules   ★ 草案规则 = 现有 firestore.rules + consentLogs 一段（未部署，原 firestore.rules 没动）
 ```
 
 `privacy/index.html`、`terms/index.html` 这种“目录 + index.html”的写法，让 GitHub Pages 的 `/privacy`（自动跳 `/privacy/`）和 `/privacy/` 都能用；页面里全是相对链接（`../`、`../consent/...`），所以放在 `https://amycai1973mia.github.io/photo-puzzle/privacy/` 和将来的 `https://puzzle.minicome.com/privacy/` 都正常。
@@ -80,7 +88,7 @@ firebase/firestore.rules.consent-draft   ★ 草案规则 = 现有 firestore.rul
 4. 入口页（`#s-entry`）加一行 `<p class="pzcLinks" id="pzc-entry-links"></p>`，脚本自动填「隐私政策 · 使用条款」两个链接（跟随 App 语言）。
 5. `sw.js`：把 `consent/*` 五个文件加进预缓存列表 `F`，并提升缓存版本号。
 6. 原生壳（Capacitor / Cordova）需要“退出 App”时：`PZConsent.config.onDecline = () => App.exitApp()`（脚本已自动尝试 `Capacitor.Plugins.App.exitApp()` 和 `navigator.app.exitApp()`）。
-7. **Firestore 规则**（需要 Amy 同意后才部署）：把 `firebase/firestore.rules.consent-draft` 里 `consentLogs` 那一段合并进线上规则。不需要建索引（两个相等条件的查询不需要复合索引）。
+7. **Firestore 规则**（需要 Amy 同意后才部署）：把 `firebase/firestore.rules` 里 `consentLogs` 那一段合并进线上规则。不需要建索引（两个相等条件的查询不需要复合索引）。
 8. 以后改政策文字：改 `privacy/`、`terms/` 的内容 → **同时改 `consent/policy-config.js` 的 `POLICY_VERSION`**（版本号一变，所有人下次打开会重新看到同意页）。律师定稿后：把 `EFFECTIVE_DATE` 填上、`IS_DRAFT` 改 `false`、删掉两个政策页 `<head>` 里的 `<meta name="robots" content="noindex">`。
 
 ## 4. 设计决定（请 Amy 过目）

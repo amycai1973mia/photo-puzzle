@@ -267,7 +267,7 @@ for (const [dev, engine, opts, expectType] of DEVICES) {
       for (const k of ['privacy', 'terms']) {
         const r = await c.page.goto(url(c, k + '/?lang=zh')); assert(r.status() === 200, k + ' status ' + r.status());
         assert((await c.page.locator('h1 .zh').innerText()).length > 1, 'h1'); const ver = await c.page.locator('[data-pz=version]').first().innerText(); assert(ver === (await c.page.evaluate(() => PZ_POLICY.POLICY_VERSION)), '版本号不一致');
-        assert((await c.page.locator('.pp-meta .pp-tbc').first().innerText()).includes('待确认'), '生效日期应标 待确认');
+        assert((await c.page.locator('[data-pz=effective]').first().innerText()) === (await c.page.evaluate(() => PZ_POLICY.EFFECTIVE_DATE)) && (await c.page.locator('.pp-draft').count()) === 0, '生效日期应为定稿值且无草案提示');
         const other = k === 'privacy' ? 'terms' : 'privacy'; const oh = await c.page.getAttribute('#pp-other', 'href'); assert(oh.startsWith(`../${other}/`) && oh.includes('lang=zh'), 'other href ' + oh);
         const rr = await c.page.request.get(new URL(oh, c.page.url()).href); assert(rr.status() === 200, 'other link status ' + rr.status());
         const bh = await c.page.getAttribute('#pp-back', 'href'); const br = await c.page.request.get(new URL(bh, c.page.url()).href); assert(br.status() === 200 && (await br.text()).includes('Family Photo Puzzle'), 'back to app ' + br.status() + ' ' + new URL(bh, c.page.url()).href);

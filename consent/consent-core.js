@@ -75,7 +75,7 @@
   }
   function isFresh() { var a = getAccepted(); try { return !!(a && store('s').getItem(K.fresh) === a.consentId); } catch (e) { return false; } }
 
-  // ---------- 日志记录：字段 = Firestore 规则的白名单（firestore.rules.consent-draft）----------
+  // ---------- 日志记录：字段 = Firestore 规则的白名单（firestore.rules）----------
   var METHODS = ['guest', 'google', 'microsoft', 'apple', 'email'];
   function loginMethodOfUser(user) {
     if (!user) return 'guest';
